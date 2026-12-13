@@ -12,6 +12,6 @@
     "@node-rs/argon2": "^2.0.2"
   },
   "devDependencies": {
-    "@types/node": "^22.18.0"
+    "@types/node": "^26.6.11"
   }
 }
