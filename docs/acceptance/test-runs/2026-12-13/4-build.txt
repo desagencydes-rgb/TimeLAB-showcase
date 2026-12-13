@@ -1,0 +1,75 @@
+$ pnpm build
+# 2026-12-13T17:20:20.138Z
+
+
+> timelab@ build <project>
+> pnpm --filter @timelab/web build
+
+
+> @timelab/web@1.0.2 build <project>\apps\web
+> next build
+
+   ▲ Next.js 15.5.29
+   - Experiments (use with caution):
+     · serverActions
+     ✓ authInterrupts
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 10.1s
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/24) ...
+   Generating static pages (6/24) 
+   Generating static pages (12/24) 
+   Generating static pages (18/24) 
+ ✓ Generating static pages (24/24)
+   Finalizing page optimization ...
+   Collecting build traces ...
+<project>\apps\web:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @timelab/web@1.0.2 build: `next build`
+Exit status 1
+ ELIFECYCLE  Command failed with exit code 1.
+ ⚠ Failed to copy traced files for <project>\apps\web\.next\server\pages\_app.js [Error: EPERM: operation not permitted, symlink '<project>\node_modules\.pnpm\react@19.3.1\node_modules\react' -> '<project>\apps\web\.next\standalone\apps\web\node_modules\react'] {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'symlink',
+  path: '<project>\\node_modules\\.pnpm\\react@19.3.1\\node_modules\\react',
+  dest: '<project>\\apps\\web\\.next\\standalone\\apps\\web\\node_modules\\react'
+}
+ ⚠ Failed to copy traced files for <project>\apps\web\.next\server\pages\_error.js [Error: EPERM: operation not permitted, symlink '<project>\node_modules\.pnpm\react@19.3.1\node_modules\react' -> '<project>\apps\web\.next\standalone\node_modules\.pnpm\next@15.5.29_@playwright+te_0a58bca0defc8b407415f8ff72f2f0ab\node_modules\react'] {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'symlink',
+  path: '<project>\\node_modules\\.pnpm\\react@19.3.1\\node_modules\\react',
+  dest: '<project>\\apps\\web\\.next\\standalone\\node_modules\\.pnpm\\next@15.5.29_@playwright+te_0a58bca0defc8b407415f8ff72f2f0ab\\node_modules\\react'
+}
+ ⚠ Failed to copy traced files for <project>\apps\web\.next\server\pages\_document.js [Error: EPERM: operation not permitted, symlink '<project>\node_modules\.pnpm\client-only@0.0.1\node_modules\client-only' -> '<project>\apps\web\.next\standalone\node_modules\.pnpm\styled-jsx@5.1.6_react@19.3.1\node_modules\client-only'] {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'symlink',
+  path: '<project>\\node_modules\\.pnpm\\client-only@0.0.1\\node_modules\\client-only',
+  dest: '<project>\\apps\\web\\.next\\standalone\\node_modules\\.pnpm\\styled-jsx@5.1.6_react@19.3.1\\node_modules\\client-only'
+}
+ ⚠ Failed to copy traced files for <project>\apps\web\.next\server\app\(app)\account\page.js [Error: EPERM: operation not permitted, symlink '<project>\node_modules\.pnpm\@node-rs+argon2-win32-x64-msvc@2.2.2\node_modules\@node-rs\argon2-win32-x64-msvc' -> '<project>\apps\web\.next\standalone\node_modules\.pnpm\@node-rs+argon2@2.2.2\node_modules\@node-rs\argon2-win32-x64-msvc'] {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'symlink',
+  path: '<project>\\node_modules\\.pnpm\\@node-rs+argon2-win32-x64-msvc@2.2.2\\node_modules\\@node-rs\\argon2-win32-x64-msvc',
+  dest: '<project>\\apps\\web\\.next\\standalone\\node_modules\\.pnpm\\@node-rs+argon2@2.2.2\\node_modules\\@node-rs\\argon2-win32-x64-msvc'
+}
+ ⚠ Failed to copy traced files for <project>\apps\web\.next\server\app\(app)\account\two-factor\page.js [Error: EPERM: operation not permitted, symlink '<project>\node_modules\.pnpm\@node-rs+argon2@2.2.2\node_modules\@node-rs\argon2' -> '<project>\apps\web\.next\standalone\apps\web\node_modules\@node-rs\argon2'] {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'symlink',
+  path: '<project>\\node_modules\\.pnpm\\@node-rs+argon2@2.2.2\\node_modules\\@node-rs\\argon2',
+  dest: '<project>\\apps\\web\\.next\\standalone\\apps\\web\\node_modules\\@node-rs\\argon2'
+}
+
+> Build error occurred
+[Error: EPERM: operation not permitted, symlink '<project>\node_modules\.pnpm\@next+env@15.5.29\node_modules\@next\env' -> '<project>\apps\web\.next\standalone\node_modules\.pnpm\next@15.5.29_@playwright+te_0a58bca0defc8b407415f8ff72f2f0ab\node_modules\@next\env'] {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'symlink',
+  path: '<project>\\node_modules\\.pnpm\\@next+env@15.5.29\\node_modules\\@next\\env',
+  dest: '<project>\\apps\\web\\.next\\standalone\\node_modules\\.pnpm\\next@15.5.29_@playwright+te_0a58bca0defc8b407415f8ff72f2f0ab\\node_modules\\@next\\env'
+}

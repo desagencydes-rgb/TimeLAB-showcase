@@ -1,0 +1,36 @@
+$ pnpm e2e --reporter=list
+# 2026-12-13T17:21:12.147Z
+
+
+> timelab@ e2e <project>
+> playwright test "--reporter=list"
+
+
+Running 14 tests using 2 workers
+
+  ok  2 e2e\accounts.spec.ts:46:1 › an invitation link sets the password once, then the account signs in (6.9s)
+  ok  1 e2e\attendance.spec.ts:109:1 › a professor marks a student absent on a phone and the student counter goes up (7.7s)
+  ok  3 e2e\accounts.spec.ts:75:1 › a wrong password and an unknown email get the same answer (1.6s)
+  ok  5 e2e\accounts.spec.ts:82:1 › a forgotten password: same answer for any email, the reset ends old sessions (3.8s)
+  ok  4 e2e\import.spec.ts:17:1 › a coordinator checks a groups file, sees the bad row, then imports the fixed file (5.7s)
+  ok  6 e2e\accounts.spec.ts:131:1 › a newcomer signs up, asks for a role, is approved and reaches the app (8.4s)
+  ok  8 e2e\accounts.spec.ts:191:1 › a student is refused the review queue with a 403 (1.4s)
+  ok  9 e2e\smoke.spec.ts:5:1 › health endpoint reports the database (55ms)
+  ok 10 e2e\smoke.spec.ts:11:1 › signed-out visitors are sent to sign-in (514ms)
+  ok 11 e2e\structure.spec.ts:49:1 › a coordinator builds a class with its groups, inside their filière only (6.0s)
+  ok 12 e2e\structure.spec.ts:91:1 › a read-only admin sees every filière and no edit button (1.9s)
+  ok 13 e2e\two-factor.spec.ts:43:1 › the password alone does not open the app; the right code does, once (5.3s)
+  ok 14 e2e\two-factor.spec.ts:66:1 › a staff account without a second factor sets it up at its first sign-in (5.3s)
+  ok  7 e2e\new-school.spec.ts:111:1 › a new filière goes from empty to a published timetable (29.2s)
+
+  14 passed (50.7s)
+[WebServer]  ⚠ "next start" does not work with "output: standalone" configuration. Use "node .next/standalone/server.js" instead.
+(node:9900) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:14820) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] [mail] password-reset not delivered: 
+[WebServer] [mail] confirm-email not delivered: 
+[WebServer] [mail] account-approved not delivered: 
+[WebServer] [mail] confirm-email not delivered: 
+[WebServer] [mail] account-approved not delivered: 
