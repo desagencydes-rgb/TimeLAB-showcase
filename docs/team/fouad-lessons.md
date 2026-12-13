@@ -1,10 +1,3 @@
 # Challenges and lessons learned: Fouad
 
-_(One paragraph of 5 to 8 sentences, in your own words. It goes into section 12 of the final report under your name. Answer these, in any order:)_
-
-- _What was the hardest part of your work on TimeLAB, and how did you get past it?_
-- _What did you learn about working in a team with Git and pull requests?_
-- _What would you do differently if we started again?_
-- _What are you proud of in what you delivered?_
-
-_(Delete these instructions and the bullet points when you write your paragraph.)_
+The hardest part of this task for me was slowing down to carefully inspect every screen across different roles, viewport sizes, and light and dark modes instead of rushing through the checklist. Looking closely at pages like the settings screen and the timetable builder made me realize how important real, detailed testing is before signing off on anything. With Git and pull requests, I learned how separate branches map to specific PRs, how to respond to review feedback, and how pushing updates to the same branch updates an existing PR instead of creating new ones. I also learned to always run local checks and verify that every template file is actually completed before submitting. If I could do it differently, I would compare every screenshot directly with the live app from the beginning and document every issue honestly instead of assuming everything looks OK. Still, I am proud that I got comfortable with the PR workflow, pushed my branches to GitHub cleanly, and understood how real code and usability reviews work.
