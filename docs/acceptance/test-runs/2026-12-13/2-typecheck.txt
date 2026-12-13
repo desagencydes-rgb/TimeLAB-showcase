@@ -1,5 +1,5 @@
 $ pnpm typecheck
-# 2026-12-13T17:19:05.177Z
+# 2026-12-13T18:10:44.946Z
 
 
 > timelab@ typecheck <project>
@@ -7,8 +7,8 @@ $ pnpm typecheck
 
 Scope: 7 of 8 workspace projects
 packages/i18n typecheck$ tsc -p tsconfig.json
-packages/contracts typecheck$ tsc -p tsconfig.json
 packages/security typecheck$ tsc -p tsconfig.json
+packages/contracts typecheck$ tsc -p tsconfig.json
 packages/ui typecheck$ tsc -p tsconfig.json
 packages/i18n typecheck: Done
 packages/ui typecheck: Done

@@ -1,5 +1,5 @@
 $ pnpm test --coverage
-# 2026-12-13T17:19:19.589Z
+# 2026-12-13T18:10:57.865Z
 
 
 > timelab@ test <project>
@@ -9,44 +9,42 @@ $ pnpm test --coverage
  RUN  v3.2.7 <project>
       Coverage enabled with v8
 
- ✓ packages/security/src/security.test.ts (12 tests) 569ms
-   ✓ passwords > spends real hashing time even when there is no hash (no account enumeration)  355ms
- ✓ apps/web/src/modules/accounts/auth.test.ts (15 tests) 1187ms
-   ✓ sign-in > locks the account after 5 failures, and the right password then fails the same way  300ms
- ✓ apps/web/src/modules/demo/plan.test.ts (3 tests) 231ms
 stdout | packages/rules/src/check.test.ts > General > GEN-06 a school-sized snapshot (10 classes, 400 sessions) checks quickly
-check() on 400 sessions: 14.6 ms
+check() on 400 sessions: 13.0 ms
 
- ✓ packages/rules/src/check.test.ts (74 tests) 60ms
- ✓ apps/web/src/modules/notify/render.test.ts (3 tests) 125ms
- ✓ packages/contracts/src/csv-templates.test.ts (4 tests) 48ms
- ✓ apps/web/src/modules/import/csv.test.ts (4 tests) 23ms
- ✓ apps/web/src/modules/accounts/decisions.test.ts (10 tests) 22ms
- ✓ packages/security/src/totp.test.ts (6 tests) 20ms
+ ✓ packages/rules/src/check.test.ts (74 tests) 57ms
+ ✓ apps/web/src/modules/accounts/decisions.test.ts (10 tests) 21ms
+ ✓ packages/contracts/src/csv-templates.test.ts (4 tests) 41ms
+ ✓ apps/web/src/modules/accounts/auth.test.ts (15 tests) 867ms
+ ✓ apps/web/src/modules/accounts/rbac.test.ts (6 tests) 9ms
+ ✓ apps/web/src/modules/demo/plan.test.ts (3 tests) 200ms
  ✓ apps/web/src/modules/requests/workflow-core.test.ts (10 tests) 22ms
- ✓ packages/contracts/src/semester.test.ts (2 tests) 10ms
- ✓ apps/web/src/modules/accounts/signup.test.ts (5 tests) 18ms
- ✓ apps/web/src/modules/requests/snapshot.db.test.ts (6 tests) 5955ms
-   ✓ demo seed against the rules engine > SEED-01 SDBDIA CI1: the published version, then with its draft ops  3217ms
-   ✓ demo seed against the rules engine > SEED-02 DEIS CI1: the published version, then with its pending ops  498ms
-   ✓ demo seed against the rules engine > SNAP-01 school-wide: SDBDIA sees the DEIS sessions sharing its professors or rooms, fast  995ms
-   ✓ demo seed against the rules engine > SNAP-02 a DEIS move onto an SDBDIA professor's slot is caught by H2 school-wide  473ms
-   ✓ semester halves > SEM-01 an autumn semester leaves out the class spring modules, a spring one keeps only them  494ms
- ✓ apps/web/src/modules/accounts/reset.test.ts (2 tests) 17ms
- ✓ apps/web/src/modules/accounts/role-request.test.ts (7 tests) 14ms
- ✓ packages/rules/src/budget.test.ts (9 tests) 10ms
- ✓ apps/web/src/modules/accounts/rbac.test.ts (6 tests) 10ms
+ ✓ packages/rules/src/budget.test.ts (9 tests) 9ms
+ ✓ packages/security/src/security.test.ts (12 tests) 320ms
  ✓ packages/rules/src/format.test.ts (16 tests) 9ms
+ ✓ apps/web/src/modules/accounts/role-request.test.ts (7 tests) 14ms
+ ✓ apps/web/src/modules/accounts/signup.test.ts (5 tests) 19ms
+ ✓ packages/security/src/totp.test.ts (6 tests) 19ms
+ ✓ apps/web/src/modules/requests/validate-ops.test.ts (4 tests) 6ms
+ ✓ apps/web/src/modules/notify/render.test.ts (3 tests) 87ms
+ ✓ apps/web/src/modules/import/csv.test.ts (4 tests) 19ms
  ✓ apps/web/src/modules/setup/checklist.test.ts (3 tests) 6ms
- ✓ apps/web/src/modules/audit/query.test.ts (2 tests) 7ms
- ✓ apps/web/src/modules/requests/validate-ops.test.ts (4 tests) 5ms
+ ✓ apps/web/src/modules/accounts/reset.test.ts (2 tests) 13ms
  ✓ apps/web/src/modules/attendance/core.test.ts (4 tests) 5ms
- ✓ apps/web/src/modules/requests/apply-ops.test.ts (1 test) 5ms
+ ✓ apps/web/src/modules/audit/query.test.ts (2 tests) 7ms
+ ✓ apps/web/src/modules/requests/snapshot.db.test.ts (6 tests) 5453ms
+   ✓ demo seed against the rules engine > SEED-01 SDBDIA CI1: the published version, then with its draft ops  2779ms
+   ✓ demo seed against the rules engine > SEED-02 DEIS CI1: the published version, then with its pending ops  485ms
+   ✓ demo seed against the rules engine > SNAP-01 school-wide: SDBDIA sees the DEIS sessions sharing its professors or rooms, fast  944ms
+   ✓ demo seed against the rules engine > SNAP-02 a DEIS move onto an SDBDIA professor's slot is caught by H2 school-wide  484ms
+   ✓ semester halves > SEM-01 an autumn semester leaves out the class spring modules, a spring one keeps only them  480ms
+ ✓ apps/web/src/modules/requests/apply-ops.test.ts (1 test) 4ms
+ ✓ packages/contracts/src/semester.test.ts (2 tests) 9ms
 
  Test Files  8 failed | 23 passed (31)
       Tests  208 passed (208)
-   Start at  17:19:06
-   Duration  12.36s (transform 1.85s, setup 0ms, collect 4.45s, tests 8.38s, environment 9ms, prepare 8.10s)
+   Start at  18:10:46
+   Duration  9.79s (transform 1.08s, setup 0ms, collect 4.61s, tests 7.22s, environment 11ms, prepare 6.47s)
 
  ELIFECYCLE  Test failed. See above for more details.
 
@@ -77,7 +75,7 @@ Error: Cannot find package '@/modules/audit' imported from '<project>/apps/web/s
       9| import { currentSemester } from '@/modules/builder/load';
      10| import { notify } from '@/modules/notify';
 
-Caused by: Error: Failed to load url @/modules/audit (resolved id: @/modules/audit) in <project>/apps/web/src/modules/attendance/data.ts. Does the file exist?
+Caused by: Error: Failed to load url @/modules/audit (resolved id: @/modules/audit) in <project>/apps/web/src/modules/structure/structure.ts. Does the file exist?
  ❯ loadAndTransform node_modules/.pnpm/vite@7.3.8_@types+node@22.20.7_jiti@2.7.0_tsx@4.23.15/node_modules/vite/dist/node/chunks/config.js:22907:33
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
@@ -166,7 +164,7 @@ Error: Cannot find package '@/modules/audit' imported from '<project>/apps/web/s
       4| import { resolveScopeAncestors } from '@/modules/accounts';
       5| import type { StructureDeps } from './structure-core';
 
-Caused by: Error: Failed to load url @/modules/audit (resolved id: @/modules/audit) in <project>/apps/web/src/modules/attendance/data.ts. Does the file exist?
+Caused by: Error: Failed to load url @/modules/audit (resolved id: @/modules/audit) in <project>/apps/web/src/modules/structure/structure.ts. Does the file exist?
  ❯ loadAndTransform node_modules/.pnpm/vite@7.3.8_@types+node@22.20.7_jiti@2.7.0_tsx@4.23.15/node_modules/vite/dist/node/chunks/config.js:22907:33
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
