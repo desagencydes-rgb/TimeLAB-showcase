@@ -15,7 +15,7 @@
     "direction": "tsx scripts/direction.ts"
   },
   "dependencies": {
-    "@prisma/client": "^6.19.0",
+    "@prisma/client": "^7.10.1",
     "@timelab/contracts": "workspace:*",
     "@timelab/security": "workspace:*",
     "nodemailer": "^10.6.1"
