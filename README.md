@@ -1,5 +1,7 @@
 # TimeLAB
 
+[![CI](https://github.com/desagencydes-rgb/TimeLAB-showcase/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/desagencydes-rgb/TimeLAB-showcase/actions/workflows/ci.yml)
+
 Academic timetabling and scheduling workspace for **ENSIASD Taroudant** (Université Ibn Zohr).
 
 Coordinators build each class's weekly timetable within the school's rules. Every change goes through human approval, and the result is published to professors and students. From v1.0 TimeLAB is open to the whole school: people sign up, the administration verifies who they are and grants their role, and coordinators create their own classes in the app or by CSV upload.
@@ -13,13 +15,13 @@ Coordinators build each class's weekly timetable within the school's rules. Ever
 
 This is the **showcase repository of TimeLAB v1.0.2**, the version we present for the course.
 
-- **Why a new repository.** TimeLAB was developed in a private repository (more than 50 pull requests, each checked by CI). Its history holds test data taken from the school's real documents, so it cannot be opened. This repository starts from a clean snapshot of v1.0.2, pushed as one commit, with no history.
+- **Why a new repository.** TimeLAB was developed in a private repository (41 pull requests by the team, each checked by CI, and three release tags). Its history holds test data taken from the school's real documents, so it cannot be opened. This repository starts from a clean snapshot of v1.0.2, pushed as one commit, with no history.
 - **Mock data only.** Every person in this repository is fictional: the demo accounts, the professors of the ENSIASD demo timetable and their emails. The demo data still follows the school's real rules: its filières, modules, rooms, time slots and the rules H1–H8.
-- **Our plans changed.** To meet the deadline we adapted the plan: the feature code was finished first, and the team's roles were then adjusted to acceptance testing, usability review, user guides and the test report. Those contributions arrive here as reviewed pull requests from each member. The documents in `docs/design` and `docs/execution` show the original plan.
+- **Our plans changed.** To meet the deadline we adapted the plan: the feature code was finished first, and the team's roles were then adjusted to acceptance testing, usability review, user guides and the test report. Those contributions arrive here as reviewed pull requests from each member ([#11 to #18](https://github.com/desagencydes-rgb/TimeLAB-showcase/pulls?q=is%3Apr+is%3Amerged)). The documents in `docs/design` and `docs/execution` show the original plan.
+- **Project board.** Delivered work, open issues and the roadmap are on the [TimeLAB board](https://github.com/users/desagencydes-rgb/projects/2) (GitHub Projects).
 - **What comes next.** We remain committed to the project after the course: install TimeLAB on the school's own server, open it to the school, and ship the later versions below.
 
-
-## v1.0: what ships on Saturday
+## What v1.0 does
 
 - **Sign-up and approval.** Users create an account, confirm their email and request a role (student, professor, coordinator, administration) with their student or staff number. An administrator checks it against the school's records and approves. Nothing is visible before approval.
 - **Structure.** Coordinators create filières, classes, groups, modules with hour budgets, rooms and professors, in the app or from CSV templates.
@@ -37,18 +39,36 @@ Later versions:
 
 See [the version roadmap](docs/design/diagrams/d10-version-roadmap.png).
 
+### Known issues in v1.0.2
+
+Found during acceptance testing on 13 December 2026 and open for the next release:
+
+- [#8](https://github.com/desagencydes-rgb/TimeLAB-showcase/issues/8): a common password (`password1234`) is accepted at sign-up.
+- [#9](https://github.com/desagencydes-rgb/TimeLAB-showcase/issues/9): placing a session without a room saves without asking for confirmation.
+- [#10](https://github.com/desagencydes-rgb/TimeLAB-showcase/issues/10): the settings page is still a placeholder.
+- [#15](https://github.com/desagencydes-rgb/TimeLAB-showcase/issues/15): 8 Vitest files fail to load on Windows (they pass in CI).
+
 ## Team
 
-| Member | GitHub | Role | Owns |
+The table shows the original split of the work. How it changed is explained in [About this repository](#about-this-repository).
+
+| Member | GitHub | Role | Owned in the original plan |
 |---|---|---|---|
-| Member 1 | desagencydes-rgb | **Project lead · tech lead** | Everything outside feature code: staging, the hardened deployment bundle and the school server guide, backups, email, GitHub, CI/CD, security scans, releases, hand-off to the school. Plus the shared foundation, `packages/security`, two-factor sign-in, reviews and merges |
-| Member 2 · Ahmed | AHMED-itsme | Accounts, access & communication | Sign-up, confirmation, reset, role requests, account review, permissions, emails, CSV import, notifications, audit log, attendance |
-| Member 3 · Fouad | FOUAD-0-2 | Structure, builder & UI | Design system in code, app shell, school structure, weekly builder, live check display, budgets panel, role timetable views, accessibility |
-| Member 4 · Blal | ChadiBlal | Rules, approvals & QA | Rules engine H1–H8, budgets, change requests, approvals, publish, versions, settings, approvals inbox, end-to-end tests |
+| Rayane EL HADI | desagencydes-rgb | **Project lead · tech lead** | Everything outside feature code: staging, the hardened deployment bundle and the school server guide, backups, email, GitHub, CI/CD, security scans, releases, hand-off to the school. Plus the shared foundation, `packages/security`, two-factor sign-in, reviews and merges |
+| Ahmed EL HAMDAOUY | AHMED-itsme | Accounts, access & communication | Sign-up, confirmation, reset, role requests, account review, permissions, emails, CSV import, notifications, audit log, attendance |
+| Fouad ZAHOUANI | FOUAD-0-2 | Structure, builder & UI | Design system in code, app shell, school structure, weekly builder, live check display, budgets panel, role timetable views, accessibility |
+| Chadi BLAL | ChadiBlal | Rules, approvals & QA | Rules engine H1–H8, budgets, change requests, approvals, publish, versions, settings, approvals inbox, end-to-end tests |
 
-Each member owns whole features end to end, so nobody waits on anybody: see [how nobody waits](docs/execution/README.md#how-nobody-waits-for-anybody).
+In the plan, each member owned whole features end to end, so nobody waited on anybody: see [how nobody waits](docs/execution/README.md#how-nobody-waits-for-anybody). The day-by-day tasks are in the [v1.0 backlog](docs/execution/v1.0-mvp.md); it replaces the team split shown in the PDF documents and the 4-day plan diagram.
 
-The day-by-day tasks per member are in the [v1.0 backlog](docs/execution/v1.0-mvp.md). It replaces the team split shown in the PDF documents and the 4-day plan diagram.
+In this repository, each member's work is in their pull requests and documents:
+
+| Member | Pull requests | Documents |
+|---|---|---|
+| Rayane EL HADI | reviews and merges | the snapshot of v1.0.2, [coordinator guide](docs/guides/coordinators.md) |
+| Ahmed EL HAMDAOUY | [#11](https://github.com/desagencydes-rgb/TimeLAB-showcase/pull/11), [#12](https://github.com/desagencydes-rgb/TimeLAB-showcase/pull/12) | [requirements check](docs/acceptance/requirements-check.md), [user guide](docs/guides/students-and-professors.md), [lessons](docs/team/ahmed-lessons.md) |
+| Fouad ZAHOUANI | [#17](https://github.com/desagencydes-rgb/TimeLAB-showcase/pull/17), [#18](https://github.com/desagencydes-rgb/TimeLAB-showcase/pull/18) | [usability review](docs/acceptance/usability-review.md), [lessons](docs/team/fouad-lessons.md) |
+| Chadi BLAL | [#13](https://github.com/desagencydes-rgb/TimeLAB-showcase/pull/13), [#14](https://github.com/desagencydes-rgb/TimeLAB-showcase/pull/14), [#16](https://github.com/desagencydes-rgb/TimeLAB-showcase/pull/16) | [test report](docs/acceptance/test-report.md), [test runs](docs/acceptance/test-runs), [lessons](docs/team/chadi-lessons.md) |
 
 ## Architecture
 
@@ -66,9 +86,9 @@ The day-by-day tasks per member are in the [v1.0 backlog](docs/execution/v1.0-mv
 | Runtime | Docker Compose (app, postgres, caddy) on the school's server, built there from a release tag by `infra/install.sh` ([guide](infra/SERVER.md)); CI builds and scans the same images on every PR; staging on the lead's machine |
 | Security | OWASP ASVS L2 (L3 for sign-in and administration); CI scans: gitleaks, `pnpm audit`, Semgrep, Trivy; pnpm 7-day release age |
 
-## Start here: execution backlog
+## Backlogs
 
-Every task to ship each version, sprint by sprint, assigned to a role (M1–M4), is in [docs/execution](docs/execution/README.md):
+Every task to ship each version, sprint by sprint, assigned to a role (M1–M4), is in [docs/execution](docs/execution/README.md). v1.0 is delivered; the windows of the later versions are planned dates.
 
 | Backlog | Window |
 |---|---|
@@ -76,8 +96,6 @@ Every task to ship each version, sprint by sprint, assigned to a role (M1–M4),
 | [v1.1 Assist & communicate](docs/execution/v1.1.md) | Mon 14 → Sat 19 Dec 2026 |
 | [v1.2 Automate](docs/execution/v1.2.md) | 4 → 15 Jan 2027 |
 | [v2.0 Campus life](docs/execution/v2.0.md) | S2 2027 |
-
-Pick your next unchecked task in the current sprint, branch with its ID, open a PR, tick it when merged.
 
 ## Documentation
 
@@ -90,6 +108,10 @@ Pick your next unchecked task in the current sprint, branch with its ID, open a 
 | [Security baseline](docs/security/README.md) | The security checklist with an owner per control; how to report a problem in [SECURITY.md](SECURITY.md) |
 | [Email guide](docs/ops/email.md) | Mailpit now, the school's relay later, an optional EU test account |
 | [05 · Supervisor questions](docs/design/documents/05-supervisor-questions.pdf) | The 66 questions (Q1–Q66) referenced across the documents |
+| [Test report](docs/acceptance/test-report.md) | Test cases T01–T24 run on v1.0.2, with actual results and defects |
+| [Requirements check](docs/acceptance/requirements-check.md) | The 25 functional requirements of v1.0 checked in the running app |
+| [Usability review](docs/acceptance/usability-review.md) | Every screen on laptop and phone, light and dark, with its findings |
+| [User guides](docs/guides) | For [students and professors](docs/guides/students-and-professors.md) and for [coordinators](docs/guides/coordinators.md) |
 
 **Diagrams** ([docs/design/diagrams](docs/design/diagrams)):
 - d01–d02: target architecture and deployment
@@ -110,7 +132,7 @@ Pick your next unchecked task in the current sprint, branch with its ID, open a 
 
 ## Working agreements
 
-- **Branches:** `main` is protected and always deployable. Work happens on short branches (`feat/D2-M3-04-builder-grid`, named after the task ID) merged the same day after one review and green CI. `lead-branch` is the project lead's integration branch.
+- **Branches:** `main` is protected and always deployable: a pull request needs one approving review and green `check` and `security` jobs. Work happens on short branches (`feat/D2-M3-04-builder-grid`, named after the task ID) merged the same day.
 - **Commits:** conventional (`feat:`, `fix:`, `chore:`) with the task ID, e.g. `feat(builder): weekly grid [D2-M3-04]`.
 - **Releases:** git tags `v1.0.0`, `v1.0.1`…; staging and the school server run tags only; rollback = previous tag.
 - **Database:** changes only through Prisma migrations.
@@ -127,12 +149,14 @@ packages/db/         Prisma schema, migrations, seed (with --demo data)
 packages/ui/         design tokens, Tailwind preset, base components
 packages/i18n/       FR/EN messages, one file per module
 packages/security/   password hashing, tokens, SMTP TLS policy (use it; never write your own crypto)
-infra/               local services (Postgres, Mailpit); production files arrive with D1-M1-03
 e2e/                 Playwright tests
 docs/execution/      task backlogs per version and sprint, assigned to roles M1–M4
+docs/acceptance/     test report, requirements check, usability review, screenshots and test runs
+docs/guides/         user guides for students, professors and coordinators
+docs/team/           each member's challenges and lessons learned
 docs/security/       security baseline and checklist
 docs/ops/            operations guides (email)
-infra/               server install: Dockerfile, Compose, Caddy, install, backup and restore
+infra/               local services (Postgres, Mailpit) and the server install: Dockerfile, Compose, Caddy, install, backup and restore
 docs/design/         rendered design package (PDF documents, PNG diagrams, UI boards) and design system files
 ```
 
