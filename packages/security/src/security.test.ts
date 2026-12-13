@@ -83,7 +83,7 @@ describe('smtpTransportOptions', () => {
 });
 
 describe('password policy', () => {
-  const person = { email: 'Salma.Benali@edu.uiz.ac.ma', name: 'Salma Ben Ali' };
+  const person = { email: 'Salma.Benali@demo.test', name: 'Salma Ben Ali' };
   it('accepts a long unrelated passphrase', () => {
     expect(checkPasswordPolicy('orange tram under the bridge', person)).toBeNull();
   });
