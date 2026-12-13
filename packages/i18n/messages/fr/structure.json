@@ -1,0 +1,173 @@
+{
+  "nav": {
+    "structure": "Structure"
+  },
+  "title": "Structure de l'école",
+  "subtitle": "Filières, années, classes et leurs groupes de TD et de TP. La base de tous les emplois du temps.",
+  "readOnly": "Lecture seule",
+  "language": {
+    "FR": "Enseignée en français",
+    "EN": "Enseignée en anglais"
+  },
+  "kind": {
+    "CLASS": "Classe entière",
+    "TD": "Groupe de TD",
+    "TP": "Groupe de TP"
+  },
+  "students": "{count, plural, =1 {1 étudiant} other {# étudiants}}",
+  "new": {
+    "filiere": "Nouvelle filière",
+    "year": "Ajouter une année",
+    "class": "Ajouter une classe",
+    "group": "Ajouter un groupe"
+  },
+  "edit": {
+    "filiere": "Modifier la filière",
+    "year": "Modifier l'année",
+    "class": "Modifier la classe",
+    "group": "Modifier le groupe"
+  },
+  "editNamed": "Modifier {name}",
+  "deleteNamed": "Supprimer {name}",
+  "delete": "Supprimer",
+  "confirmDelete": "Supprimer {name} ? Cette action est définitive.",
+  "save": "Enregistrer",
+  "create": "Créer",
+  "cancel": "Annuler",
+  "fields": {
+    "code": "Code",
+    "codeHint": "Court et unique, ex. SDBDIA, CI1, TD1.",
+    "classCodeHint": "Unique dans toute l'école, ex. SDBDIA-CI1. Les fichiers CSV y font référence.",
+    "name": "Nom",
+    "language": "Langue d'enseignement",
+    "kind": "Type",
+    "parent": "Fait partie de",
+    "size": "Effectif",
+    "semesterIndex": "Semestre du module (1–10)",
+    "moduleCodeHint": "Unique dans la classe, ex. M1.",
+    "module": "Module",
+    "element": "Élément",
+    "type": "Type",
+    "hours": "Heures",
+    "group": "Groupe",
+    "professor": "Enseignant",
+    "roomKind": "Type",
+    "capacity": "Places",
+    "equipment": "Équipement",
+    "equipmentHint": "Séparé par des virgules, ex. vidéoprojecteur, ordinateurs.",
+    "professorType": "Type",
+    "staffNumber": "Matricule",
+    "staffNumberHint": "Sert à lier le compte à l'inscription.",
+    "email": "E-mail",
+    "account": "Compte",
+    "professorNameHint": "Tel qu'affiché sur les emplois du temps, ex. Pr. Benali.",
+    "dailyLimit": "Limite quotidienne",
+    "dailyLimitMinutes": "Limite quotidienne (minutes)",
+    "dailyLimitHint": "240 = 4 h par jour.",
+    "dates": "Dates",
+    "weeks": "Semaines",
+    "weeksHint": "Semaines d'enseignement, en général 14.",
+    "semesterCodeHint": "Court et unique, ex. AUT-2026 ou PRI-2027.",
+    "start": "Début",
+    "end": "Fin",
+    "activeSemester": "Session active (celle en cours ; l'ancienne devient inactive)",
+    "half": "Période",
+    "halfHint": "Automne : semestres S1, S3, S5… · Printemps : semestres S2, S4, S6…"
+  },
+  "empty": {
+    "filieres": "Aucune filière pour l'instant",
+    "filieresHint": "Commencez par une filière, puis ajoutez ses années et ses classes. Vous pouvez aussi tout importer depuis les modèles CSV.",
+    "filieresNone": "Aucune filière ne vous est encore attribuée. Demandez à l'administration de vérifier votre rôle.",
+    "years": "Aucune année dans cette filière. Ajoutez la première, ex. CI1.",
+    "classes": "Aucune classe dans cette année.",
+    "groups": "Aucun groupe. Commencez par la classe entière, puis divisez-la en groupes de TD et de TP.",
+    "noClass": "Créez d'abord une classe.",
+    "modules": "Aucun module.",
+    "elements": "Aucun élément.",
+    "elementsNeedModule": "Ajoutez d'abord un module.",
+    "budgets": "Aucun volume horaire.",
+    "assignments": "Aucune affectation.",
+    "assignmentsNeedProfessor": "Ajoutez d'abord des enseignants (onglet Enseignants).",
+    "assignmentsNeedGroup": "Ajoutez d'abord les groupes de la classe (onglet Filières et classes).",
+    "rooms": "Aucune salle.",
+    "professors": "Aucun enseignant.",
+    "professorsNeedType": "Ajoutez d'abord un type d'enseignant, ci-dessous.",
+    "professorTypes": "Aucun type d'enseignant.",
+    "semesters": "Aucune session. Créez la session en cours (automne ou printemps) et marquez-la active."
+  },
+  "saved": "Enregistré",
+  "deleted": "Supprimé",
+  "errors": {
+    "FORBIDDEN": "Vous ne pouvez pas modifier cette partie de l'école.",
+    "VALIDATION": "Vérifiez les champs signalés.",
+    "NOT_FOUND": "Cet élément n'existe plus. Actualisez la page.",
+    "DUPLICATE": "Ce code est déjà utilisé.",
+    "IN_USE": "Encore utilisé : supprimez d'abord ce qui en dépend.",
+    "INVALID_REFERENCE": "Ce lien n'est pas permis : un groupe reste dans sa propre classe, et un groupe de TD ou de TP a besoin d'un parent.",
+    "UNKNOWN": "Une erreur est survenue. Réessayez.",
+    "stale": "Cet élément a changé ou n'existe plus. Rechargez la page et réessayez."
+  },
+  "fieldErrors": {
+    "too_small": "Obligatoire.",
+    "too_big": "Trop long ou trop grand.",
+    "invalid_value": "Choisissez une valeur valide.",
+    "invalid_type": "Saisissez une valeur valide.",
+    "default": "Valeur non valide.",
+    "custom": "La fin doit être après le début."
+  },
+  "tabs": {
+    "label": "Sections de la structure",
+    "tree": "Filières et classes",
+    "teaching": "Modules et affectations",
+    "professors": "Enseignants",
+    "rooms": "Salles",
+    "semesters": "Sessions"
+  },
+  "add": "Ajouter",
+  "actions": "Actions",
+  "editShort": "Modifier",
+  "sessionType": {
+    "CM": "CM · cours magistral",
+    "TD": "TD · travaux dirigés",
+    "TP": "TP · travaux pratiques"
+  },
+  "roomKind": {
+    "AMPHI": "Amphithéâtre",
+    "CLASSROOM": "Salle de cours",
+    "LAB": "Laboratoire"
+  },
+  "teaching": {
+    "intro": "Ce qui est enseigné dans cette classe, combien d'heures et par qui. L'éditeur ne propose que ce qui est affecté ici.",
+    "modules": "Modules",
+    "elements": "Éléments",
+    "elementsHint": "Les matières d'un module (ex. Analyse, Algèbre). Les cours, TD et TP sont placés par élément.",
+    "budgets": "Volumes horaires",
+    "budgetsHint": "Heures par semestre pour chaque élément et type. L'éditeur compare les heures planifiées à ces volumes.",
+    "assignments": "Affectations",
+    "assignmentsHint": "Qui enseigne quel élément, de quel type, à quel groupe."
+  },
+  "rooms": {
+    "title": "Salles",
+    "hint": "Partagées par toutes les filières. La règle H7 empêche deux cours dans une salle au même moment."
+  },
+  "professors": {
+    "title": "Enseignants",
+    "hint": "Partagés par toutes les filières. Indiquez le matricule pour que le compte de l'enseignant soit lié à son inscription.",
+    "linked": "Lié",
+    "notLinked": "Pas encore de compte"
+  },
+  "professorTypes": {
+    "title": "Types d'enseignants",
+    "hint": "Chaque type fixe la limite quotidienne d'enseignement vérifiée par la règle H1. Seuls les administrateurs les modifient."
+  },
+  "semesters": {
+    "title": "Sessions",
+    "hint": "Une session est une moitié de l'année universitaire, commune à toutes les filières et années (cycle préparatoire compris) : pendant la session d'automne, les semestres S1, S3, S5… se déroulent ensemble ; pendant celle de printemps, S2, S4, S6…. Une seule est active à la fois : l'éditeur et les emplois du temps s'ouvrent sur elle. Les semaines multiplient les heures hebdomadaires pour les volumes.",
+    "active": "Active",
+    "noneActive": "Des sessions existent, mais aucune n'est active. L'éditeur et les emplois du temps s'ouvrent sur la session active : cliquez sur Modifier pour celle en cours et cochez « Session active »."
+  },
+  "semesterHalf": {
+    "AUTUMN": "Automne (S1, S3, S5…)",
+    "SPRING": "Printemps (S2, S4, S6…)"
+  }
+}

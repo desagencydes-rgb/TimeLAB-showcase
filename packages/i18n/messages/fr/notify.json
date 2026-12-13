@@ -1,0 +1,19 @@
+{
+  "nav": {
+    "notifications": "Notifications"
+  },
+  "title": "Notifications",
+  "markAllRead": "Tout marquer comme lu",
+  "empty": "Aucune notification pour l'instant.",
+  "unread": "non lue",
+  "unreadCount": "{count, plural, one {# notification non lue} other {# notifications non lues}}",
+  "types": {
+    "request_submitted": "Une modification d'emploi du temps attend votre vote.",
+    "request_approved": "Votre demande d'emploi du temps a été approuvée.",
+    "request_rejected": "Votre demande d'emploi du temps a été refusée.",
+    "request_changes_requested": "Des modifications ont été demandées sur votre demande d'emploi du temps.",
+    "timetable_published": "L'emploi du temps de {classCode} a été publié (version {version}).",
+    "absence_threshold": "Vous avez {hours} h d'absence non justifiées : le seuil de {threshold} h est atteint.",
+    "absence_threshold_staff": "{student} a atteint le seuil d'absence de {threshold} h ({hours} h)."
+  }
+}

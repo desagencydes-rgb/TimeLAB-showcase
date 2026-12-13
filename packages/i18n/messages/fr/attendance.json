@@ -1,0 +1,75 @@
+{
+  "nav": {
+    "attendance": "Assiduité"
+  },
+  "title": "Assiduité",
+  "prof": {
+    "heading": "Mes cours",
+    "dateNav": "Choisir le jour",
+    "previous": "Jour précédent",
+    "next": "Jour suivant",
+    "today": "Aujourd'hui",
+    "none": "Aucun cours publié ce jour-là.",
+    "remote": "à distance",
+    "marked": "Saisie faite",
+    "toMark": "À saisir",
+    "notYours": "Ce cours n'est pas l'un des vôtres ce jour-là.",
+    "noStudents": "Aucun étudiant n'est encore inscrit dans ce groupe."
+  },
+  "mark": {
+    "summary": "{P} présents · {A} absents · {L} en retard",
+    "short": {
+      "P": "P",
+      "A": "A",
+      "L": "R"
+    },
+    "status": {
+      "P": "Présent",
+      "A": "Absent",
+      "L": "En retard"
+    },
+    "minutesLate": "Minutes de retard",
+    "save": "Enregistrer l'appel",
+    "saved": "{count, plural, one {# marque enregistrée.} other {# marques enregistrées.}}",
+    "closed": "L'appel peut être modifié pendant 48 heures après le cours. Celui-ci est clos.",
+    "errors": {
+      "NOT_FOUND": "Ce cours n'est pas l'un des vôtres ce jour-là.",
+      "CLOSED": "L'appel peut être modifié pendant 48 heures après le cours. Celui-ci est clos.",
+      "INVALID": "Certaines marques ne sont pas valides. Rechargez la page et réessayez."
+    }
+  },
+  "student": {
+    "heading": "Mes absences ce semestre",
+    "hoursUnit": "heures non justifiées (sur {max} h)",
+    "next": "Encore {left} h avant le prochain seuil ({next} h).",
+    "over": "Tous les seuils sont dépassés. Contactez la scolarité.",
+    "stage": {
+      "0": "Sous les seuils",
+      "1": "1er avertissement",
+      "2": "2e avertissement",
+      "3": "Blâme",
+      "4": "Rattrapage",
+      "5": "Conseil de discipline"
+    },
+    "step": {
+      "1": "1er avert.",
+      "2": "2e avert.",
+      "3": "Blâme",
+      "4": "Rattrapage",
+      "5": "Conseil"
+    },
+    "rulesTitle": "Comment les heures sont comptées (règlement intérieur, art. 3)",
+    "rules": "Chaque cours manqué compte {session} h. Un retard de plus de {late} minutes compte comme une absence. Les heures non justifiées s'additionnent sur le semestre : 8 h entraînent un premier avertissement, 10 h un second, 14 h un blâme, 16 h un rattrapage dans les quatre éléments les plus manqués, et plus de 20 h un passage devant le conseil de discipline. Justifiez une absence à la scolarité sous 48 heures ; le dépôt des justificatifs dans l'application arrive en version 1.1.",
+    "date": "Date",
+    "session": "Cours",
+    "mark": "Marque",
+    "lateBy": "Retard ({minutes} min)"
+  },
+  "scolarite": {
+    "heading": "Étudiants avec des heures non justifiées",
+    "none": "Aucune absence non justifiée ce semestre.",
+    "student": "Étudiant",
+    "hours": "Heures",
+    "stage": "Seuil"
+  }
+}

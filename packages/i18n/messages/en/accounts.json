@@ -1,0 +1,208 @@
+{
+  "nav": {
+    "accounts": "Account requests",
+    "myAccount": "My account"
+  },
+  "title": "Account requests",
+  "signIn": {
+    "title": "Sign in",
+    "subtitle": "Enter your ENSIASD email and password to access TimeLAB.",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "name@ensiasd.ac.ma",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "Enter your password",
+    "submit": "Sign in",
+    "submitting": "Signing in…",
+    "noAccount": "No account yet?",
+    "createAccount": "Create an account",
+    "devLogin": "Use the development login →",
+    "errors": {
+      "invalidInput": "Please enter a valid email address and password.",
+      "invalidCredentials": "Incorrect email or password. After 5 failed attempts, sign-in to the account is paused for 15 minutes.",
+      "accountDisabled": "This account is not allowed to sign in.",
+      "tooManyAttempts": "Too many failed sign-ins from this network. Please try again in 15 minutes."
+    },
+    "passwordSet": "Your password is set. You can sign in now.",
+    "stepExpired": "This sign-in step has expired. Please enter your password again.",
+    "forgotPassword": "Forgot your password?",
+    "emailConfirmed": "Your email address is confirmed. Sign in to choose your role."
+  },
+  "signUp": {
+    "title": "Create an account",
+    "subtitle": "Register with your ENSIASD details. An administrator will review your request.",
+    "nameLabel": "Full name",
+    "namePlaceholder": "e.g. Salma Benali",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "name@ensiasd.ac.ma",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "At least 12 characters",
+    "passwordHint": "12 to 128 characters. A short sentence works well. Not a common password, and not your name or email.",
+    "passwordConfirmLabel": "Confirm password",
+    "passwordConfirmPlaceholder": "Re-enter your password",
+    "submit": "Create account",
+    "submitting": "Creating account…",
+    "hasAccount": "Already have an account?",
+    "signInLink": "Sign in",
+    "errors": {
+      "validation": "Please check the highlighted fields below.",
+      "nameInvalid": "Please enter your full name (at least 2 characters).",
+      "emailInvalid": "Please enter a valid email address.",
+      "passwordInvalid": "The password must be 12 to 128 characters long.",
+      "passwordMismatch": "Passwords do not match.",
+      "rateLimited": "Too many sign-up attempts. Please try again in an hour.",
+      "passwordCommon": "This password is too common. Choose another one.",
+      "passwordPersonal": "The password must not contain your name or email."
+    }
+  },
+  "roleRequest": {
+    "stepBadge": "Step 2 of 2",
+    "title": "Choose your role & identity",
+    "subtitle": "Select your role at ENSIASD and provide your student CNE or staff number for verification.",
+    "roleLabel": "Role",
+    "roles": {
+      "STUDENT": {
+        "label": "Student",
+        "desc": "View your group timetable and attendance"
+      },
+      "PROFESSOR": {
+        "label": "Professor",
+        "desc": "View teaching schedule and availability"
+      },
+      "COORDINATOR": {
+        "label": "Coordinator",
+        "desc": "Manage a filière and build timetables"
+      },
+      "SCOLARITE": {
+        "label": "Scolarité",
+        "desc": "Student registry and account verification"
+      },
+      "ADMIN_ACTING": {
+        "label": "Administration",
+        "desc": "Review accounts and approve schedules"
+      },
+      "ADMIN_VIEWER": {
+        "label": "Admin (Read-only)",
+        "desc": "School-wide read-only oversight"
+      }
+    },
+    "scopeHeading": "Academic scope",
+    "filiereLabel": "Filière",
+    "yearLabel": "Year",
+    "classLabel": "Class",
+    "groupLabel": "Group",
+    "schoolScopeNotice": "This role applies at the school level (ENSIASD).",
+    "cneLabel": "CNE / Massar code",
+    "cnePlaceholder": "e.g. D135792468",
+    "cneHint": "Format: 1 letter followed by 9 digits (e.g. D135792468).",
+    "staffNumberLabel": "Staff / PPR number",
+    "staffPlaceholder": "e.g. PPR-1042",
+    "staffHint": "Your ENSIASD staff identifier (3 to 32 characters).",
+    "submit": "Submit role request",
+    "updateSubmit": "Update role request",
+    "submitting": "Saving request…",
+    "errors": {
+      "validation": "Please check your role and identification fields.",
+      "invalidCne": "Invalid CNE format. Expected 1 letter followed by 9 digits (e.g. D135792468).",
+      "invalidScope": "Please select a valid academic scope for this role.",
+      "notEditable": "This request has already been decided and can no longer be edited."
+    }
+  },
+  "pending": {
+    "title": "Account pending review",
+    "badgePending": "Pending",
+    "description": "Welcome, {name}. Your account is awaiting approval by the school administration.",
+    "requestedRole": "Requested role",
+    "requestedScope": "Scope",
+    "requestStatus": "Request status",
+    "noRequestYet": "You have not submitted a role request yet.",
+    "moreInfoTitle": "More information requested by administration",
+    "editRequest": "Edit role request",
+    "submitRequest": "Complete role request",
+    "signOut": "Sign out",
+    "confirmFirstTitle": "Confirm your email address first",
+    "confirmFirst": "We sent a link to {email}. Open it to confirm the address; you can then ask for your role.",
+    "resend": {
+      "button": "Send the link again",
+      "SENT": "A new link is on its way.",
+      "RATE_LIMITED": "Too many links sent. Try again in an hour.",
+      "ALREADY": "Your address is already confirmed. Reload the page."
+    }
+  },
+  "account": {
+    "title": "My account",
+    "nameLabel": "Full name",
+    "emailLabel": "Email",
+    "statusLabel": "Status",
+    "rolesLabel": "Assigned roles",
+    "noRoles": "No active roles assigned yet.",
+    "signOut": "Sign out"
+  },
+  "review": {
+    "subtitle": "Review pending account and role requests.",
+    "pendingHeading": "Pending requests ({count})",
+    "emptyPending": "No pending account requests.",
+    "decidedHeading": "Recent decisions",
+    "historyLabel": "Previous notes",
+    "identityChecked": "Identity verified against the scolarité / staff register",
+    "noteLabel": "Note (required for Reject or Ask more info)",
+    "notePlaceholder": "Add a reason or question for the applicant…",
+    "approve": "Approve",
+    "askMoreInfo": "Ask more info",
+    "reject": "Reject",
+    "results": {
+      "OK": "Decision saved.",
+      "FORBIDDEN": "You are not allowed to decide this request.",
+      "NOTE_REQUIRED": "A note of at least 3 characters is required to reject or ask for more information.",
+      "IDENTITY_NOT_CHECKED": "Tick \"identity verified\" before approving.",
+      "ALREADY_DECIDED": "Someone already decided this request.",
+      "NOT_FOUND": "This request no longer exists.",
+      "INVALID_SCOPE": "The scope is not valid for this role.",
+      "VALIDATION_ERROR": "The form was not valid. Please try again."
+    }
+  },
+  "setPassword": {
+    "title": "Set your password",
+    "subtitle": "Choose the password for your TimeLAB account. This link works once.",
+    "passwordLabel": "New password",
+    "passwordConfirmLabel": "Confirm the password",
+    "submit": "Set password",
+    "submitting": "Saving…",
+    "invalidLink": "This link is invalid, already used or expired. Ask for a new one.",
+    "backToSignIn": "Back to sign-in",
+    "errors": {
+      "mismatch": "The two passwords do not match."
+    }
+  },
+  "forbidden": {
+    "title": "Access denied",
+    "body": "Your account does not have the rights for this page or action. The attempt was recorded.",
+    "home": "Back to home"
+  },
+  "forgot": {
+    "title": "Forgot your password?",
+    "subtitle": "Enter the email of your TimeLAB account. If it has one, we send a link to choose a new password.",
+    "emailLabel": "Email address",
+    "submit": "Send the link",
+    "submitting": "Sending…",
+    "sent": "If this email has a TimeLAB account, a link is on its way. It works once and expires in 1 hour. Check your spam folder too.",
+    "errors": {
+      "invalid": "Please enter a valid email address.",
+      "rateLimited": "Too many requests. Please try again in an hour."
+    },
+    "backToSignIn": "Back to sign-in"
+  },
+  "checkEmail": {
+    "title": "Check your email",
+    "body": "If this address can be used, we have sent it a link to confirm it. The link works once and expires in 24 hours. Check your spam folder too.",
+    "already": "Already have an account with this address? Sign in, or reset your password.",
+    "signIn": "Sign in",
+    "forgot": "Forgot your password?"
+  },
+  "confirm": {
+    "title": "Confirm your email address",
+    "body": "Confirm this address to continue. You will then sign in and choose your role.",
+    "button": "Confirm my email",
+    "invalid": "This link is not valid any more: it was already used or has expired. Sign in to get a new one.",
+    "signIn": "Go to sign-in"
+  }
+}

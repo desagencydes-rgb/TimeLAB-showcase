@@ -1,0 +1,31 @@
+{
+  "H1": {
+    "overLimit": "{professor} enseignerait {minutes} le {day} (limite {limit})"
+  },
+  "H2": {
+    "clash": "{professor} a deux cours en même temps le {day}, {start}–{end}"
+  },
+  "H3": {
+    "clash": "Les groupes {groups} ont deux cours en même temps le {day}, {start}–{end}"
+  },
+  "H4": {
+    "noBudget": "{element} n'a pas de volume horaire {type}",
+    "overBudget": "{element} {type} pour {group} : {planned} h planifiées, volume {budget} h"
+  },
+  "H5": {
+    "nearCap": "Distanciel de {module} à {percent} % (plafond {cap} %)",
+    "overCap": "Distanciel de {module} à {percent} %, au-dessus du plafond de {cap} %"
+  },
+  "H6": {
+    "unavailable": "{professor} est indisponible le {day}, {start}–{end}"
+  },
+  "H7": {
+    "capacity": "{room} accueille {capacity} ; le groupe {group} compte {size} étudiants",
+    "notLab": "Un TP doit avoir lieu en laboratoire ; {room} n'en est pas un",
+    "roomClash": "{room} est réservée deux fois le {day}, {start}–{end}"
+  },
+  "H8": {
+    "notInMode": "Hors des créneaux de l'emploi du temps actif ({day})",
+    "sunday": "Aucun cours ne peut avoir lieu le dimanche"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "nav": {
+    "attendance": "Attendance"
+  },
+  "title": "Attendance",
+  "prof": {
+    "heading": "My classes",
+    "dateNav": "Choose the day",
+    "previous": "Previous day",
+    "next": "Next day",
+    "today": "Today",
+    "none": "No published class on this day.",
+    "remote": "remote",
+    "marked": "Marked",
+    "toMark": "To mark",
+    "notYours": "This class is not one of yours on this day.",
+    "noStudents": "No student is enrolled in this group yet."
+  },
+  "mark": {
+    "summary": "{P} present · {A} absent · {L} late",
+    "short": {
+      "P": "P",
+      "A": "A",
+      "L": "L"
+    },
+    "status": {
+      "P": "Present",
+      "A": "Absent",
+      "L": "Late"
+    },
+    "minutesLate": "Minutes late",
+    "save": "Save attendance",
+    "saved": "{count, plural, one {# mark saved.} other {# marks saved.}}",
+    "closed": "Marks can be changed for 48 hours after the class. This one is closed.",
+    "errors": {
+      "NOT_FOUND": "This class is not one of yours on this day.",
+      "CLOSED": "Marks can be changed for 48 hours after the class. This one is closed.",
+      "INVALID": "Some marks were not valid. Reload the page and try again."
+    }
+  },
+  "student": {
+    "heading": "My absences this semester",
+    "hoursUnit": "unjustified hours (of {max} h)",
+    "next": "{left} h before the next threshold ({next} h).",
+    "over": "All thresholds are passed. Contact the scolarité.",
+    "stage": {
+      "0": "Below the thresholds",
+      "1": "1st warning",
+      "2": "2nd warning",
+      "3": "Reprimand (blâme)",
+      "4": "Make-up classes",
+      "5": "Disciplinary council"
+    },
+    "step": {
+      "1": "1st warning",
+      "2": "2nd warning",
+      "3": "Blâme",
+      "4": "Make-up",
+      "5": "Council"
+    },
+    "rulesTitle": "How hours are counted (internal rules, art. 3)",
+    "rules": "Each missed class counts {session} h. Arriving more than {late} minutes late counts as an absence. Unjustified hours add up over the semester: 8 h brings a first warning, 10 h a second, 14 h a reprimand (blâme), 16 h make-up sessions in the four subjects you missed most, and more than 20 h a referral to the disciplinary council. Justify an absence at the scolarité within 48 hours; uploading justifications in the app comes in version 1.1.",
+    "date": "Date",
+    "session": "Class",
+    "mark": "Mark",
+    "lateBy": "Late ({minutes} min)"
+  },
+  "scolarite": {
+    "heading": "Students with unjustified hours",
+    "none": "No unjustified absence this semester.",
+    "student": "Student",
+    "hours": "Hours",
+    "stage": "Threshold"
+  }
+}

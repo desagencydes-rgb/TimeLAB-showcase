@@ -1,0 +1,655 @@
+// TimeLAB v1.0 schema (D0-M1-03). After the foundation, every change is a new migration
+// made by the owner of the module concerned, in its own small PR (docs/execution/README.md).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ───────────── Enums (mirrored in packages/contracts/src/enums.ts) ─────────────
+
+enum UserStatus {
+  PENDING
+  ACTIVE
+  REJECTED
+  SUSPENDED
+}
+
+enum IdType {
+  CNE
+  STAFF
+}
+
+enum Role {
+  DIRECTION
+  ADMIN_ACTING
+  ADMIN_VIEWER
+  SCOLARITE
+  COORDINATOR
+  PROFESSOR
+  STUDENT
+}
+
+enum ScopeType {
+  SCHOOL
+  FILIERE
+  YEAR
+  CLASS
+  GROUP
+}
+
+enum AssignmentStatus {
+  REQUESTED
+  GRANTED
+  REVOKED
+  REJECTED
+}
+
+enum DecisionKind {
+  APPROVE
+  REJECT
+  MORE_INFO
+}
+
+enum TokenPurpose {
+  CONFIRM
+  RESET
+  /// First sign-in of the Direction account (D9): sets the password.
+  INVITE
+}
+
+enum Language {
+  FR
+  EN
+}
+
+enum GroupKind {
+  CLASS
+  TD
+  TP
+}
+
+enum SessionType {
+  CM
+  TD
+  TP
+}
+
+enum RoomKind {
+  AMPHI
+  CLASSROOM
+  LAB
+}
+
+enum Day {
+  MON
+  TUE
+  WED
+  THU
+  FRI
+  SAT
+  SUN
+}
+
+enum AvailabilityLevel {
+  PREFERRED
+  AVAILABLE
+  UNAVAILABLE
+}
+
+enum ChangeType {
+  TIMETABLE
+  SETTINGS
+}
+
+enum RequestStatus {
+  DRAFT
+  SUBMITTED
+  PENDING
+  APPROVED
+  APPLIED
+  REJECTED
+  CHANGES_REQUESTED
+  WITHDRAWN
+  EXPIRED
+}
+
+enum PolicyRule {
+  ALL
+  MAJORITY
+  N
+}
+
+enum VoteDecision {
+  APPROVE
+  REJECT
+  REQUEST_CHANGES
+}
+
+enum AttendanceStatus {
+  P
+  A
+  L
+}
+
+// ───────────── Accounts (M2) ─────────────
+
+model User {
+  id               String     @id @default(cuid())
+  email            String     @unique
+  name             String
+  passwordHash     String?
+  mustChangePassword Boolean  @default(false)
+  locale           String     @default("fr")
+  theme            String     @default("light")
+  status           UserStatus @default(PENDING)
+  emailVerifiedAt  DateTime?
+  idNumber         String?
+  idType           IdType?
+  failedLogins     Int        @default(0)
+  lockedUntil      DateTime?
+  createdAt        DateTime   @default(now())
+  updatedAt        DateTime   @updatedAt
+
+  sessions        Session[]
+  twoFactor       TwoFactor?
+  mfaChallenges   SecondFactorChallenge[]
+  emailTokens     EmailToken[]
+  roles           RoleAssignment[]
+  decisionsMade   AccountDecision[]
+  professor       Professor?
+  studentGroups   StudentGroup[]
+  requestsCreated ChangeRequest[]
+  votes           Vote[]
+  notifications   Notification[]
+  auditEntries    AuditLog[]
+  settingsUpdated Setting[]
+  versionsPublished TimetableVersion[]
+  attendanceMarked  Attendance[]       @relation("markedBy")
+  attendance        Attendance[]       @relation("student")
+}
+
+/// Second factor of one account (D2-M1-01). The TOTP secret is encrypted with MFA_ENCRYPTION_KEY;
+/// recovery codes are stored as SHA-256 hashes and removed when used.
+model TwoFactor {
+  userId        String    @id
+  secret        String
+  enabledAt     DateTime?
+  /// The last time step accepted: a code is never accepted twice.
+  lastStep      Int?
+  failures      Int       @default(0)
+  lockedUntil   DateTime?
+  recoveryCodes String[]  @default([])
+  createdAt     DateTime  @default(now())
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+/// A sign-in whose password was right and that waits for its second factor (D2-M1-01). Only
+/// the SHA-256 of the cookie value is stored. Single use, short-lived, few wrong codes allowed.
+model SecondFactorChallenge {
+  id        String    @id @default(cuid())
+  tokenHash String    @unique
+  userId    String
+  attempts  Int       @default(0)
+  /// Set when the code (or the enrolment) was accepted; only then may the session open.
+  passedAt  DateTime?
+  expiresAt DateTime
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+/// Auth.js database session (D1-M2-01).
+/// A signed-in browser. Only the SHA-256 of the cookie value is stored (sessionToken), so a
+/// copy of the database cannot be used to sign in. `expires` is the idle deadline, slid on use;
+/// `createdAt` bounds the absolute lifetime (D1-M2-01).
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  createdAt    DateTime @default(now())
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+/// Fixed-window counters for rate limits (sign-in failures per IP, sign-up per IP and email).
+/// In the database, so limits hold across restarts and parallel requests.
+model RateLimit {
+  key     String   @id
+  count   Int
+  resetAt DateTime
+
+  @@index([resetAt])
+}
+
+model EmailToken {
+  id        String       @id @default(cuid())
+  userId    String
+  purpose   TokenPurpose
+  tokenHash String       @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime     @default(now())
+  user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model RoleAssignment {
+  id          String           @id @default(cuid())
+  userId      String
+  role        Role
+  scopeType   ScopeType
+  scopeId     String?
+  status      AssignmentStatus @default(REQUESTED)
+  requestedAt DateTime         @default(now())
+  decidedAt   DateTime?
+  user        User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  decisions   AccountDecision[]
+
+  @@index([userId])
+  @@index([status, role])
+}
+
+model AccountDecision {
+  id              String         @id @default(cuid())
+  assignmentId    String
+  adminId         String
+  decision        DecisionKind
+  note            String?
+  identityChecked Boolean        @default(false)
+  createdAt       DateTime       @default(now())
+  assignment      RoleAssignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  admin           User           @relation(fields: [adminId], references: [id])
+
+  @@index([assignmentId])
+  @@index([adminId])
+}
+
+// ───────────── Structure (M3) ─────────────
+
+model Filiere {
+  id       String   @id @default(cuid())
+  code     String   @unique
+  name     String
+  language Language @default(FR)
+  years    Year[]
+}
+
+model Year {
+  id        String  @id @default(cuid())
+  filiereId String
+  code      String
+  name      String
+  filiere   Filiere @relation(fields: [filiereId], references: [id], onDelete: Restrict)
+  classes   Class[]
+
+  @@unique([filiereId, code])
+  @@index([filiereId])
+}
+
+model Class {
+  id         String      @id @default(cuid())
+  yearId     String
+  code       String
+  name       String
+  year       Year        @relation(fields: [yearId], references: [id], onDelete: Restrict)
+  groups     Group[]
+  modules    Module[]
+  timetables Timetable[]
+
+  // Also unique across the school, ignoring case: index Class_code_school_unique
+  // (migration 20261209120000), which Prisma can't express.
+  @@unique([yearId, code])
+  @@index([yearId])
+}
+
+model Group {
+  id            String    @id @default(cuid())
+  classId       String
+  code          String
+  kind          GroupKind
+  parentGroupId String?
+  size          Int
+  class         Class     @relation(fields: [classId], references: [id], onDelete: Restrict)
+  parent        Group?    @relation("GroupTree", fields: [parentGroupId], references: [id], onDelete: Restrict)
+  children      Group[]   @relation("GroupTree")
+  students      StudentGroup[]
+  assignments   TeachingAssignment[]
+  sessions      SessionTemplate[]
+
+  @@unique([classId, code])
+  @@index([classId])
+  @@index([parentGroupId])
+}
+
+/// Which groups a student belongs to (set when the student's role is granted).
+model StudentGroup {
+  userId  String
+  groupId String
+  user    User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  group   Group  @relation(fields: [groupId], references: [id], onDelete: Cascade)
+
+  @@id([userId, groupId])
+  @@index([groupId])
+}
+
+model Module {
+  id            String    @id @default(cuid())
+  classId       String
+  code          String
+  name          String
+  semesterIndex Int
+  class         Class     @relation(fields: [classId], references: [id], onDelete: Restrict)
+  elements      Element[]
+
+  @@unique([classId, code])
+  @@index([classId])
+}
+
+model Element {
+  id          String               @id @default(cuid())
+  moduleId    String
+  code        String
+  name        String
+  module      Module               @relation(fields: [moduleId], references: [id], onDelete: Restrict)
+  budgets     ElementBudget[]
+  assignments TeachingAssignment[]
+  sessions    SessionTemplate[]
+
+  @@unique([moduleId, code])
+  @@index([moduleId])
+}
+
+model ElementBudget {
+  id        String      @id @default(cuid())
+  elementId String
+  type      SessionType
+  hours     Float
+  element   Element     @relation(fields: [elementId], references: [id], onDelete: Cascade)
+
+  @@unique([elementId, type])
+}
+
+model ProfessorType {
+  id                String      @id @default(cuid())
+  code              String      @unique
+  name              String
+  dailyLimitMinutes Int         @default(240)
+  professors        Professor[]
+}
+
+model Professor {
+  id          String        @id @default(cuid())
+  userId      String?       @unique
+  name        String
+  email       String?       @unique
+  staffNumber String?       @unique
+  typeId      String
+  user        User?         @relation(fields: [userId], references: [id], onDelete: SetNull)
+  type        ProfessorType @relation(fields: [typeId], references: [id], onDelete: Restrict)
+  assignments TeachingAssignment[]
+  sessions    SessionTemplate[]
+  availability Availability[]
+
+  @@index([typeId])
+}
+
+model TeachingAssignment {
+  id          String      @id @default(cuid())
+  elementId   String
+  type        SessionType
+  groupId     String
+  professorId String
+  element     Element     @relation(fields: [elementId], references: [id], onDelete: Cascade)
+  group       Group       @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  professor   Professor   @relation(fields: [professorId], references: [id], onDelete: Restrict)
+
+  @@unique([elementId, type, groupId, professorId])
+  @@index([elementId])
+  @@index([groupId])
+  @@index([professorId])
+}
+
+model Room {
+  id        String            @id @default(cuid())
+  name      String            @unique
+  kind      RoomKind
+  capacity  Int
+  equipment String[]          @default([])
+  sessions  SessionTemplate[]
+}
+
+model Availability {
+  id          String            @id @default(cuid())
+  professorId String
+  day         Day
+  slotId      String
+  level       AvailabilityLevel
+  professor   Professor         @relation(fields: [professorId], references: [id], onDelete: Cascade)
+  slot        TimeSlot          @relation(fields: [slotId], references: [id], onDelete: Cascade)
+
+  @@unique([professorId, day, slotId])
+  @@index([slotId])
+}
+
+// ───────────── Time ─────────────
+
+/// Which half of the academic year a semester is: autumn runs the odd module semesters
+/// (S1, S3, S5…), spring the even ones (S2, S4, S6…), for every filière and year at once.
+enum SemesterHalf {
+  AUTUMN
+  SPRING
+}
+
+/// A half of the academic year, shared by every filière and year: what ENSIASD calls a
+/// "session" (autumn, spring). Not a curriculum semester S1/S2: that number is on each module. One is active: the builder and the views open on it.
+model Semester {
+  id         String       @id @default(cuid())
+  code       String       @unique
+  name       String
+  half       SemesterHalf @default(AUTUMN)
+  start      DateTime    @db.Date
+  end        DateTime    @db.Date
+  weeks      Int
+  active     Boolean     @default(false)
+  timetables Timetable[]
+}
+
+model ScheduleMode {
+  id       String     @id @default(cuid())
+  code     String     @unique
+  name     String
+  isActive Boolean    @default(false)
+  slots    TimeSlot[]
+}
+
+model TimeSlot {
+  id           String            @id @default(cuid())
+  modeId       String
+  day          Day
+  start        String
+  end          String
+  order        Int
+  mode         ScheduleMode      @relation(fields: [modeId], references: [id], onDelete: Cascade)
+  sessions     SessionTemplate[]
+  availability Availability[]
+
+  @@unique([modeId, day, start])
+  @@index([modeId])
+}
+
+// ───────────── Timetable and workflow (M4; builder M3) ─────────────
+
+model Timetable {
+  id         String             @id @default(cuid())
+  classId    String
+  semesterId String
+  class      Class              @relation(fields: [classId], references: [id], onDelete: Restrict)
+  semester   Semester           @relation(fields: [semesterId], references: [id], onDelete: Restrict)
+  versions   TimetableVersion[]
+  requests   ChangeRequest[]
+
+  @@unique([classId, semesterId])
+}
+
+model TimetableVersion {
+  id          String            @id @default(cuid())
+  timetableId String
+  number      Int
+  publishedAt DateTime          @default(now())
+  publishedBy String
+  hash        String
+  requestId   String?           @unique
+  timetable   Timetable         @relation(fields: [timetableId], references: [id], onDelete: Cascade)
+  publisher   User              @relation(fields: [publishedBy], references: [id])
+  request     ChangeRequest?    @relation("AppliedRequest", fields: [requestId], references: [id])
+  sessions    SessionTemplate[]
+  baseOf      ChangeRequest[]   @relation("BaseVersion")
+
+  @@unique([timetableId, number])
+}
+
+model SessionTemplate {
+  id          String           @id @default(cuid())
+  versionId   String
+  elementId   String
+  type        SessionType
+  groupId     String
+  professorId String
+  roomId      String?
+  remote      Boolean          @default(false)
+  day         Day
+  slotId      String
+  version     TimetableVersion @relation(fields: [versionId], references: [id], onDelete: Cascade)
+  element     Element          @relation(fields: [elementId], references: [id], onDelete: Restrict)
+  group       Group            @relation(fields: [groupId], references: [id], onDelete: Restrict)
+  professor   Professor        @relation(fields: [professorId], references: [id], onDelete: Restrict)
+  room        Room?            @relation(fields: [roomId], references: [id], onDelete: SetNull)
+  slot        TimeSlot         @relation(fields: [slotId], references: [id], onDelete: Restrict)
+  attendance  Attendance[]
+
+  @@index([versionId])
+  @@index([elementId])
+  @@index([professorId, day])
+  @@index([groupId, day])
+  @@index([roomId, day])
+  @@index([slotId])
+}
+
+model ChangeRequest {
+  id            String            @id @default(cuid())
+  type          ChangeType
+  status        RequestStatus     @default(DRAFT)
+  timetableId   String?
+  baseVersionId String?
+  baseHash      String?
+  /// Op[] for TIMETABLE requests, { key, value } for SETTINGS requests (packages/contracts).
+  ops           Json              @default("[]")
+  comment       String?
+  createdBy     String
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+  submittedAt   DateTime?
+  expiresAt     DateTime?
+  decidedAt     DateTime?
+  /// Why an approved request could not be applied: { reason, violations? } (D3-M4-02).
+  outcome       Json?
+  timetable     Timetable?        @relation(fields: [timetableId], references: [id], onDelete: Cascade)
+  baseVersion   TimetableVersion? @relation("BaseVersion", fields: [baseVersionId], references: [id])
+  author        User              @relation(fields: [createdBy], references: [id])
+  votes         Vote[]
+  appliedAs     TimetableVersion? @relation("AppliedRequest")
+
+  @@index([timetableId, status])
+  @@index([createdBy])
+  @@index([status])
+}
+
+model ApprovalPolicy {
+  id         String     @id @default(cuid())
+  /// e.g. TIMETABLE_PUBLISH, TIMETABLE_CHANGE, SCHEDULE_MODE, SETTINGS
+  changeType String     @unique
+  rule       PolicyRule
+  n          Int?
+  roles      Role[]
+}
+
+model Vote {
+  id        String        @id @default(cuid())
+  requestId String
+  adminId   String
+  decision  VoteDecision
+  comment   String?
+  createdAt DateTime      @default(now())
+  request   ChangeRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  admin     User          @relation(fields: [adminId], references: [id])
+
+  @@unique([requestId, adminId])
+  @@index([adminId])
+}
+
+// ───────────── Settings, audit, notifications, attendance ─────────────
+
+model Setting {
+  key       String   @id
+  value     Json
+  updatedBy String?
+  updatedAt DateTime @updatedAt
+  updater   User?    @relation(fields: [updatedBy], references: [id])
+}
+
+/// Append-only: D3-M2-04 revokes UPDATE and DELETE from the app database user.
+model AuditLog {
+  id       String   @id @default(cuid())
+  actorId  String?
+  action   String
+  entity   String
+  entityId String
+  before   Json?
+  after    Json?
+  at       DateTime @default(now())
+  actor    User?    @relation(fields: [actorId], references: [id])
+
+  @@index([entity, entityId])
+  @@index([actorId])
+  @@index([at])
+}
+
+model Notification {
+  id        String    @id @default(cuid())
+  userId    String
+  type      String
+  payload   Json
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, readAt])
+}
+
+model Attendance {
+  id                String           @id @default(cuid())
+  sessionDate       DateTime         @db.Date
+  sessionTemplateId String
+  studentId         String
+  status            AttendanceStatus
+  minutesLate       Int              @default(0)
+  markedBy          String
+  markedAt          DateTime         @default(now())
+  sessionTemplate   SessionTemplate  @relation(fields: [sessionTemplateId], references: [id], onDelete: Restrict)
+  student           User             @relation("student", fields: [studentId], references: [id], onDelete: Cascade)
+  marker            User             @relation("markedBy", fields: [markedBy], references: [id])
+
+  @@unique([sessionDate, sessionTemplateId, studentId])
+  @@index([studentId])
+  @@index([sessionTemplateId])
+  @@index([markedBy])
+}

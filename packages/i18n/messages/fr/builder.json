@@ -1,0 +1,106 @@
+{
+  "nav": {
+    "builder": "Construire"
+  },
+  "title": "Construction de l'emploi du temps",
+  "class": "Classe",
+  "semester": "Session",
+  "open": "Ouvrir",
+  "noSemester": {
+    "title": "Aucune session",
+    "body": "Les emplois du temps se construisent pour une session (automne ou printemps). Créez-en une d'abord dans la mise en place de l'école.",
+    "action": "Ouvrir la mise en place"
+  },
+  "noClass": {
+    "title": "Aucune classe à construire",
+    "body": "Vous ne pouvez construire que les emplois du temps des classes de votre périmètre. Créez d'abord une classe dans Structure.",
+    "action": "Ouvrir Structure"
+  },
+  "version": "Publié v{n}",
+  "notPublished": "Pas encore publié",
+  "draft": {
+    "none": "Aucune modification",
+    "count": "{n, plural, one {# modification} other {# modifications}}",
+    "saving": "Enregistrement…",
+    "saved": "Enregistré",
+    "error": "Non enregistré : {error}"
+  },
+  "openRequest": "Demande {status}",
+  "viewRequest": "Voir",
+  "allGroups": "Toute la classe",
+  "groupFilter": "Afficher",
+  "weekly": "Semaine type",
+  "weeks": "{n} semaines",
+  "add": "Ajouter un cours ici",
+  "addAt": "Ajouter un cours le {day} à {time}",
+  "remote": "Distanciel",
+  "noRoom": "Sans salle",
+  "lunch": "Pause",
+  "rules": {
+    "title": "Vérification des règles",
+    "ok": "Aucun problème",
+    "errors": "{n, plural, one {# erreur} other {# erreurs}}",
+    "warnings": "{n, plural, one {# avertissement} other {# avertissements}}",
+    "show": "Voir",
+    "error": "Erreur",
+    "warning": "Avertissement"
+  },
+  "budget": {
+    "title": "Volumes horaires · semestre",
+    "remote": "Part de distanciel",
+    "cap": "plafond {cap} %",
+    "over": "dépassé de {h} h",
+    "none": "Aucun volume horaire. Ajoutez-les dans Structure → Modules."
+  },
+  "dialog": {
+    "newTitle": "Nouveau cours",
+    "editTitle": "Modifier le cours",
+    "element": "Élément de module",
+    "type": "Type",
+    "group": "Groupe",
+    "professor": "Enseignant",
+    "room": "Salle",
+    "remote": "Distanciel (en ligne)",
+    "when": "Jour et heure",
+    "noAssignment": "Personne n'est affecté à cet enseignement. Ajoutez d'abord une affectation dans Structure.",
+    "place": "Placer",
+    "save": "Appliquer",
+    "delete": "Retirer",
+    "cancel": "Annuler",
+    "close": "Fermer",
+    "deleteConfirm": "Retirer ce cours du brouillon ?"
+  },
+  "submit": {
+    "button": "Soumettre pour validation",
+    "title": "Soumettre pour validation",
+    "body": "Vos modifications partent à l'administration. Rien ne change pour les étudiants avant l'approbation et la publication.",
+    "summary": "{added} ajoutées · {moved} déplacées · {changed} modifiées · {removed} retirées",
+    "comment": "Commentaire pour les validateurs (facultatif)",
+    "send": "Soumettre",
+    "blocked": "Corrigez d'abord les erreurs de la vérification.",
+    "empty": "Aucune modification à soumettre.",
+    "done": "Demande soumise. Les validateurs ont été prévenus.",
+    "refused": "Le serveur a trouvé des erreurs de règles ; le brouillon n'a pas été soumis."
+  },
+  "errors": {
+    "FORBIDDEN": "Vous ne pouvez pas modifier cet emploi du temps.",
+    "VALIDATION": "Données invalides.",
+    "NO_DRAFT": "Aucun brouillon à soumettre.",
+    "UNKNOWN_SESSION": "Un cours n'existe plus. Rechargez la page.",
+    "DUPLICATE_SESSION": "Cours en double.",
+    "FOREIGN_GROUP": "Un groupe n'appartient pas à cette classe.",
+    "FOREIGN_ELEMENT": "Un élément n'appartient pas à cette classe.",
+    "UNKNOWN_PROFESSOR": "Enseignant inconnu.",
+    "UNKNOWN_ROOM": "Salle inconnue.",
+    "UNKNOWN_SLOT": "Cet horaire n'est pas dans la grille active.",
+    "NOT_ASSIGNED": "Cet enseignant n'est pas affecté à cet enseignement.",
+    "REMOTE_WITH_ROOM": "Un cours à distance n'a pas de salle.",
+    "RULES": "Erreurs de règles.",
+    "STALE": "L'emploi du temps a changé depuis votre début. Rechargez la page."
+  },
+  "types": {
+    "CM": "Cours magistral (CM)",
+    "TD": "Travaux dirigés (TD)",
+    "TP": "Travaux pratiques (TP)"
+  }
+}

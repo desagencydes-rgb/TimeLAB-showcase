@@ -1,0 +1,78 @@
+{
+  "nav": {
+    "import": "Import CSV"
+  },
+  "title": "Import CSV",
+  "intro": "Ajoutez ou mettez à jour la structure en masse à partir des 7 modèles CSV. Chaque fichier est d'abord vérifié ; rien ne change avant votre confirmation, puis le fichier entier est importé, ou rien.",
+  "step1": "1. Choisissez un modèle",
+  "orderHint": "Importez dans cet ordre : chaque fichier fait référence à ceux d'avant (les classes avant les groupes, les groupes avant les affectations). Les enregistrements sont retrouvés par leur code : réimporter un fichier n'applique que ce qui a changé. Rien n'est supprimé.",
+  "step2": "2. Déposez votre fichier « {template} »",
+  "fileLabel": "Fichier CSV (en-têtes en français ou en anglais)",
+  "limits": "2 Mo et 5 000 lignes au maximum. Les cellules commençant par =, +, - ou @ sont refusées.",
+  "check": "Vérifier le fichier",
+  "checking": "Vérification…",
+  "confirm": "Importer",
+  "importing": "Import…",
+  "refused": "{count, plural, one {# problème : rien n'a été importé} other {# problèmes : rien n'a été importé}}",
+  "refusedHint": "Corrigez ces lignes dans votre fichier, puis vérifiez-le à nouveau.",
+  "row": "Ligne",
+  "column": "Colonne",
+  "problem": "Problème",
+  "ready": "{rows, plural, one {# ligne prête à importer} other {# lignes prêtes à importer}}",
+  "nothing": "Tout ce fichier est déjà dans TimeLAB. Rien à changer.",
+  "done": "{rows, plural, one {Importé : # ligne} other {Importé : # lignes}}",
+  "counts": "{created} nouveau(x), {updated} mis à jour",
+  "errors": {
+    "MISSING_COLUMN": "Les colonnes ne correspondent pas à ce modèle. Reprenez la ligne d'en-tête du fichier téléchargé.",
+    "BAD_FORMAT": "Valeur manquante ou invalide.",
+    "UNKNOWN_REFERENCE": "Introuvable dans TimeLAB ou plus haut dans le fichier. Importez d'abord le fichier d'où il vient.",
+    "DUPLICATE": "Cet enregistrement apparaît deux fois, ou son code est déjà utilisé ailleurs.",
+    "OUT_OF_SCOPE": "Hors de ce que votre compte peut modifier.",
+    "TOO_LONG": "Le fichier dépasse 2 Mo ou 5 000 lignes. Découpez-le.",
+    "EMPTY": "Le fichier ne contient aucune ligne de données.",
+    "FORMULA": "Une cellule commence par =, +, - ou @ (une formule de tableur). Retirez ce caractère."
+  },
+  "models": {
+    "filiere": "Filières",
+    "year": "Années",
+    "class": "Classes",
+    "group": "Groupes",
+    "module": "Modules",
+    "element": "Éléments",
+    "elementBudget": "Volumes horaires",
+    "room": "Salles",
+    "professor": "Professeurs",
+    "teachingAssignment": "Affectations"
+  },
+  "templates": {
+    "classes": {
+      "title": "Classes",
+      "hint": "Filière, année et classe, une classe par ligne."
+    },
+    "groups": {
+      "title": "Groupes",
+      "hint": "La classe entière, puis ses groupes de TD et de TP."
+    },
+    "modules": {
+      "title": "Modules",
+      "hint": "Une ligne par élément de chaque module."
+    },
+    "element_budgets": {
+      "title": "Volumes horaires",
+      "hint": "Heures de CM, TD et TP de chaque élément."
+    },
+    "rooms": {
+      "title": "Salles",
+      "hint": "Amphithéâtres, salles de cours et laboratoires."
+    },
+    "professors": {
+      "title": "Professeurs",
+      "hint": "Nom, e-mail, matricule et type."
+    },
+    "teaching_assignments": {
+      "title": "Affectations",
+      "hint": "Qui enseigne quel élément à quel groupe."
+    }
+  },
+  "downloadLabel": "Télécharger le modèle avec les en-têtes {lang}"
+}

@@ -1,0 +1,126 @@
+# TimeLAB on one server (D1-M1-01, D1-M1-03). Run from infra/: `./install.sh` once, then
+#   docker compose up -d --build      start or update
+#   docker compose ps                 health of each service
+# Only Caddy publishes ports. Postgres sits on an internal network with no host port.
+# Settings come from infra/.env (made by install.sh from .env.example, chmod 600).
+
+name: timelab
+
+x-hardened: &hardened
+  read_only: true
+  security_opt: ['no-new-privileges:true']
+  cap_drop: [ALL]
+  restart: unless-stopped
+  logging:
+    driver: local
+    options: { max-size: 10m, max-file: '5' }
+
+services:
+  postgres:
+    image: postgres:16-alpine@sha256:38fc304aa5b136f221507ef048367b45c83eb46f171b72bb944de128966a79d6
+    <<: *hardened
+    # Postgres needs these to drop to its own user and own its data directory.
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETGID, SETUID]
+    environment:
+      POSTGRES_DB: timelab
+      POSTGRES_USER: timelab_owner
+      POSTGRES_PASSWORD: ${DB_OWNER_PASSWORD:?run install.sh}
+      APP_DB_PASSWORD: ${DB_APP_PASSWORD:?run install.sh}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init-app-user.sh:/docker-entrypoint-initdb.d/10-app-user.sh:ro
+    tmpfs: [/tmp, /run/postgresql]
+    networks: [db]
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U timelab_owner -d timelab']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    deploy:
+      resources: { limits: { memory: 1g, cpus: '1.0' } }
+
+  # One-shot: migrations, the app user's rights, the bootstrap data (settings, time grid,
+  # policies, professor types, the Direction account and its invitation). Never demo data.
+  migrate:
+    build: { context: .., dockerfile: infra/Dockerfile, target: tools }
+    image: timelab-tools:local
+    <<: *hardened
+    restart: 'no'
+    environment: &tools-env
+      DATABASE_URL: postgresql://timelab_owner:${DB_OWNER_PASSWORD}@postgres:5432/timelab
+      SEED_DIRECTOR_EMAIL: ${SEED_DIRECTOR_EMAIL:?set the Direction email in infra/.env}
+      APP_URL: ${APP_URL}
+      MFA_ENCRYPTION_KEY: ${MFA_ENCRYPTION_KEY}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      MAIL_FROM: ${MAIL_FROM:-}
+    tmpfs: [/tmp, '/home/node:uid=1000,gid=1000']
+    command:
+      - sh
+      - -c
+      - >-
+        prisma migrate deploy &&
+        prisma db execute --schema prisma/schema.prisma --file ../../infra/db/grants.sql &&
+        tsx prisma/seed.ts
+    # web: to send the Direction invitation through the mail relay.
+    networks: [db, web]
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  app:
+    build: { context: .., dockerfile: infra/Dockerfile, target: app }
+    image: timelab-app:local
+    <<: *hardened
+    environment:
+      # The app connects as a user with data rights only: it cannot change the schema, and
+      # cannot change or delete audit entries.
+      DATABASE_URL: postgresql://timelab_app:${DB_APP_PASSWORD}@postgres:5432/timelab
+      APP_URL: ${APP_URL}
+      AUTH_URL: ${APP_URL}
+      AUTH_SECRET: ${AUTH_SECRET:?run install.sh}
+      MFA_ENCRYPTION_KEY: ${MFA_ENCRYPTION_KEY:?run install.sh}
+      JOBS_SECRET: ${JOBS_SECRET:-}
+      ALLOW_DEV_LOGIN: 'false'
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      MAIL_FROM: ${MAIL_FROM:-}
+    tmpfs: [/tmp, '/app/apps/web/.next/cache:uid=1000,gid=1000']
+    networks: [db, web]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    deploy:
+      resources: { limits: { memory: 1g, cpus: '1.0' } }
+
+  caddy:
+    image: caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    <<: *hardened
+    cap_add: [NET_BIND_SERVICE]
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-timelab.localhost}
+      TLS_MODE: ${TLS_MODE:-internal}
+    ports:
+      # 127.0.0.1 on the lead's machine; the server's address (or 0.0.0.0) at the school.
+      - '${BIND_ADDRESS:-127.0.0.1}:443:443'
+      - '${BIND_ADDRESS:-127.0.0.1}:80:80'
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./certs:/etc/caddy/certs:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    tmpfs: [/tmp]
+    networks: [web]
+    depends_on:
+      app: { condition: service_healthy }
+
+networks:
+  db: { internal: true }
+  web: {}
+
+volumes:
+  pgdata:
+  caddy-data:
+  caddy-config:

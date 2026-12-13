@@ -1,0 +1,106 @@
+{
+  "nav": {
+    "builder": "Build"
+  },
+  "title": "Timetable builder",
+  "class": "Class",
+  "semester": "Session",
+  "open": "Open",
+  "noSemester": {
+    "title": "No session yet",
+    "body": "Timetables are built for a session (autumn or spring). Create one in the school setup first.",
+    "action": "Open the setup"
+  },
+  "noClass": {
+    "title": "No class to build",
+    "body": "You can build timetables only for classes in your scope. Create a class in Structure first.",
+    "action": "Open Structure"
+  },
+  "version": "Published v{n}",
+  "notPublished": "Not published yet",
+  "draft": {
+    "none": "No changes",
+    "count": "{n, plural, one {# change} other {# changes}}",
+    "saving": "Saving…",
+    "saved": "Saved",
+    "error": "Not saved: {error}"
+  },
+  "openRequest": "Request {status}",
+  "viewRequest": "View",
+  "allGroups": "Whole class",
+  "groupFilter": "Show",
+  "weekly": "Weekly template",
+  "weeks": "{n} weeks",
+  "add": "Add a class here",
+  "addAt": "Add a class on {day} at {time}",
+  "remote": "Remote",
+  "noRoom": "No room",
+  "lunch": "Break",
+  "rules": {
+    "title": "Rule check",
+    "ok": "No problem found",
+    "errors": "{n, plural, one {# error} other {# errors}}",
+    "warnings": "{n, plural, one {# warning} other {# warnings}}",
+    "show": "Show",
+    "error": "Error",
+    "warning": "Warning"
+  },
+  "budget": {
+    "title": "Hour budgets · semester",
+    "remote": "Remote share",
+    "cap": "cap {cap} %",
+    "over": "over by {h} h",
+    "none": "No hour budget yet. Add them in Structure → Modules."
+  },
+  "dialog": {
+    "newTitle": "New class",
+    "editTitle": "Edit class",
+    "element": "Module element",
+    "type": "Type",
+    "group": "Group",
+    "professor": "Professor",
+    "room": "Room",
+    "remote": "Remote (online)",
+    "when": "Day and time",
+    "noAssignment": "Nobody is assigned to teach this. Add a teaching assignment in Structure first.",
+    "place": "Place",
+    "save": "Apply",
+    "delete": "Remove",
+    "cancel": "Cancel",
+    "close": "Close",
+    "deleteConfirm": "Remove this class from the draft?"
+  },
+  "submit": {
+    "button": "Submit for approval",
+    "title": "Submit for approval",
+    "body": "Your changes go to the acting administration. Nothing changes for students until the request is approved and published.",
+    "summary": "{added} added · {moved} moved · {changed} changed · {removed} removed",
+    "comment": "Comment for the approvers (optional)",
+    "send": "Submit",
+    "blocked": "Fix the errors in the rule check first.",
+    "empty": "No change to submit.",
+    "done": "Request submitted. The approvers have been notified.",
+    "refused": "The server found rule errors; the draft was not submitted."
+  },
+  "errors": {
+    "FORBIDDEN": "You can't edit this timetable.",
+    "VALIDATION": "Invalid data.",
+    "NO_DRAFT": "No draft to submit.",
+    "UNKNOWN_SESSION": "A class no longer exists. Reload the page.",
+    "DUPLICATE_SESSION": "Duplicate class.",
+    "FOREIGN_GROUP": "A group is not in this class.",
+    "FOREIGN_ELEMENT": "An element is not in this class.",
+    "UNKNOWN_PROFESSOR": "Unknown professor.",
+    "UNKNOWN_ROOM": "Unknown room.",
+    "UNKNOWN_SLOT": "That time is not on the active grid.",
+    "NOT_ASSIGNED": "That professor is not assigned to teach this.",
+    "REMOTE_WITH_ROOM": "A remote class has no room.",
+    "RULES": "Rule errors.",
+    "STALE": "The timetable changed since you started. Reload the page."
+  },
+  "types": {
+    "CM": "Lecture (CM)",
+    "TD": "Tutorial (TD)",
+    "TP": "Lab (TP)"
+  }
+}

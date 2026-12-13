@@ -1,0 +1,24 @@
+{
+  "nav": {
+    "audit": "Audit log"
+  },
+  "title": "Audit log",
+  "filters": {
+    "who": "Who",
+    "whoHint": "Name or email",
+    "entity": "Entity",
+    "action": "Action",
+    "from": "From",
+    "to": "To",
+    "all": "All",
+    "apply": "Filter",
+    "clear": "Clear"
+  },
+  "count": "{count, plural, =0 {No entry} one {# entry} other {# entries}}",
+  "empty": "No entry matches these filters.",
+  "system": "System (server command or job)",
+  "value": "Value",
+  "pages": "Pages",
+  "previous": "Newer",
+  "next": "Older"
+}

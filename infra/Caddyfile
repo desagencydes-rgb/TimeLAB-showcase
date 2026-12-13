@@ -1,0 +1,23 @@
+# TLS and reverse proxy (D1-M1-01). Settings from infra/.env:
+#   SITE_ADDRESS  the name users type (timelab.localhost on the lead's machine)
+#   TLS_MODE      "internal" (Caddy's own CA, staging) or
+#                 "/etc/caddy/certs/cert.pem /etc/caddy/certs/key.pem" (the school's certificate)
+# The app sets its own security headers (next.config.ts, middleware CSP).
+{
+	admin off
+}
+
+{$SITE_ADDRESS} {
+	tls {$TLS_MODE}
+	encode zstd gzip
+	request_body {
+		max_size 10MB
+	}
+	header {
+		-Server
+		-Via
+	}
+	# Caddy replaces any X-Forwarded-For the client sent with the address it saw
+	# (no trusted proxies configured), which the app's rate limits rely on.
+	reverse_proxy app:3000
+}

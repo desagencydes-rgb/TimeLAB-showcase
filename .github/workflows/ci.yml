@@ -1,0 +1,169 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Least privilege: jobs can read the code and nothing else.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# Every action is pinned to a commit SHA and every scanner image to a digest,
+# so a moved tag can never change what runs here. Dependabot proposes updates.
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: timelab
+          POSTGRES_PASSWORD: timelab
+          POSTGRES_DB: timelab
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U timelab" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://timelab:timelab@localhost:5432/timelab?schema=public
+      SEED_DIRECTOR_EMAIL: direction@ci.test
+      DEMO_PASSWORD: ci-demo-password
+      ALLOW_DEV_LOGIN: 'false'
+      AUTH_SECRET: ci-only-throwaway-secret-0123456789abcdef
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # A fresh two-factor encryption key per run (the seed and the app share it).
+      - run: echo "MFA_ENCRYPTION_KEY=$(openssl rand -base64 32)" >> "$GITHUB_ENV"
+      - run: pnpm db:generate
+      - run: pnpm db:deploy
+      - run: pnpm db:seed --demo
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test --coverage
+      - run: pnpm build
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm e2e
+        env:
+          CI: 'true'
+
+  security:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0 # the secret scan reads the whole history
+          persist-credentials: false
+
+      - name: Secrets in git history (gitleaks)
+        run: >-
+          docker run --rm -v "$PWD:/repo"
+          ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+          git /repo --redact --no-banner --exit-code 1
+
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+        if: ${{ !cancelled() }}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        if: ${{ !cancelled() }}
+        with:
+          node-version-file: .nvmrc
+      - name: Known-vulnerable dependencies (pnpm audit, high and critical)
+        if: ${{ !cancelled() }} # run every scanner even if an earlier one failed
+        run: pnpm audit --audit-level high
+
+      - name: Code patterns (Semgrep, metrics off)
+        if: ${{ !cancelled() }} # run every scanner even if an earlier one failed
+        run: >-
+          docker run --rm -v "$PWD:/src" -w /src -e SEMGREP_SEND_METRICS=off
+          semgrep/semgrep:1.188.0@sha256:6b9720fe4840fd9469f9189ce61a8cfa5ff6200c786e7ef5a822c3ec58f880c8
+          semgrep scan --metrics=off --error
+          --config p/typescript --config p/javascript --config p/nodejs --config p/react
+          --config p/owasp-top-ten --config p/secrets --config p/github-actions
+
+      - name: Vulnerabilities, secrets and misconfigurations (Trivy)
+        if: ${{ !cancelled() }} # run every scanner even if an earlier one failed
+        run: >-
+          docker run --rm -v "$PWD:/src"
+          ghcr.io/aquasecurity/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
+          fs --scanners vuln,secret,misconfig --severity HIGH,CRITICAL --exit-code 1 --no-progress /src
+
+  # The server stack on a clean machine (D1-M1-03, D2-M1-03): images build, Trivy finds no
+  # fixable HIGH/CRITICAL issue, install.sh starts every service healthy behind Caddy's TLS,
+  # the app's database user cannot touch the audit log, and a backup restores.
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Install the stack (empty database, Direction invitation only)
+        working-directory: infra
+        env:
+          DIRECTION_EMAIL: direction@ci.test
+          SITE_ADDRESS: timelab.localhost
+        run: ./install.sh
+
+      - name: Image vulnerabilities (Trivy, fixable HIGH and CRITICAL)
+        run: |
+          for image in timelab-app:local timelab-tools:local; do
+            docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
+              ghcr.io/aquasecurity/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 \
+              image --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 --no-progress "$image"
+          done
+
+      - name: Health through Caddy (TLS), sign-in page, no host port but 80/443
+        working-directory: infra
+        run: |
+          curl -fsSk --resolve timelab.localhost:443:127.0.0.1 https://timelab.localhost/api/health | tee /dev/stderr | grep -q '"db":"ok"'
+          curl -fsSk -o /dev/null --resolve timelab.localhost:443:127.0.0.1 https://timelab.localhost/sign-in
+          docker compose ps --format '{{.Service}} {{.Publishers}}'
+          test "$(docker compose ps --format '{{.Service}}' | sort | tr '\n' ' ')" = "app caddy postgres "
+          docker compose logs migrate | grep -q 'set-password?token='
+
+      - name: The app user cannot change or delete audit entries, nor the schema
+        working-directory: infra
+        run: |
+          q() { docker compose exec -T postgres psql -U timelab_app -d timelab -v ON_ERROR_STOP=1 -c "$1"; }
+          q 'SELECT count(*) FROM "AuditLog"'
+          ! q 'UPDATE "AuditLog" SET "action" = "action"'
+          ! q 'DELETE FROM "AuditLog"'
+          ! q 'CREATE TABLE intruder (x int)'
+
+      - name: Backup, then restore with the offline key
+        working-directory: infra
+        run: |
+          sudo apt-get install -y -qq age >/dev/null
+          age-keygen -o "$RUNNER_TEMP/backup-key.txt" 2>/dev/null
+          printf 'AGE_RECIPIENT=%s\nBACKUP_DIR=%s\n' "$(age-keygen -y "$RUNNER_TEMP/backup-key.txt")" "$RUNNER_TEMP/backups" >> .env
+          own() { docker compose exec -T postgres psql -U timelab_owner -d timelab -tA -v ON_ERROR_STOP=1 -c "$1"; }
+          own "INSERT INTO \"RateLimit\" (\"key\", \"count\", \"resetAt\") VALUES ('restore-drill', 1, now() + interval '1 day')"
+          # 8 older daily backups: after this run only the newest 7 daily ones may be left.
+          mkdir -p "$RUNNER_TEMP/backups"
+          for i in 1 2 3 4 5 6 7 8; do touch -d "$((i + 1)) days ago" "$RUNNER_TEMP/backups/timelab-old$i-daily.dump.age"; done
+          ./backup.sh
+          test "$(find "$RUNNER_TEMP/backups" -name '*-daily.dump.age' | wc -l)" = 7
+          own "DELETE FROM \"RateLimit\" WHERE \"key\" = 'restore-drill'"
+          CONFIRM=RESTORE ./restore.sh "$(ls -1t "$RUNNER_TEMP"/backups/timelab-2*.dump.age | head -1)" "$RUNNER_TEMP/backup-key.txt"
+          test "$(own "SELECT count(*) FROM \"RateLimit\" WHERE \"key\" = 'restore-drill'")" = 1
+          curl -fsSk --resolve timelab.localhost:443:127.0.0.1 https://timelab.localhost/api/health
+
+      - name: Logs on failure
+        if: failure()
+        working-directory: infra
+        run: docker compose logs --no-color | tail -200

@@ -1,0 +1,19 @@
+{
+  "nav": {
+    "notifications": "Notifications"
+  },
+  "title": "Notifications",
+  "markAllRead": "Mark all as read",
+  "empty": "No notifications yet.",
+  "unread": "unread",
+  "unreadCount": "{count, plural, one {# unread notification} other {# unread notifications}}",
+  "types": {
+    "request_submitted": "A timetable change is waiting for your vote.",
+    "request_approved": "Your timetable request was approved.",
+    "request_rejected": "Your timetable request was rejected.",
+    "request_changes_requested": "Changes were requested on your timetable request.",
+    "timetable_published": "The timetable of {classCode} was published (version {version}).",
+    "absence_threshold": "You have {hours} unjustified hours of absence: the {threshold} h threshold is reached.",
+    "absence_threshold_staff": "{student} reached the {threshold} h absence threshold ({hours} h)."
+  }
+}

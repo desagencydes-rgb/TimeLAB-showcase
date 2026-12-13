@@ -1,0 +1,32 @@
+{
+  "nav": {
+    "timetable": "Mon emploi du temps"
+  },
+  "title": "Emploi du temps",
+  "days": {
+    "MON": "Lun",
+    "TUE": "Mar",
+    "WED": "Mer",
+    "THU": "Jeu",
+    "FRI": "Ven",
+    "SAT": "Sam",
+    "SUN": "Dim"
+  },
+  "mine": "Ma semaine",
+  "remote": "Distanciel",
+  "noRoom": "Sans salle",
+  "free": "Aucun cours",
+  "class": "Classe",
+  "version": "Version",
+  "versionOf": "v{n} · {date} · {name}",
+  "current": "actuelle",
+  "empty": {
+    "professor": "Aucun cours publié pour vous cette session.",
+    "student": "Votre classe n'a pas encore d'emploi du temps publié.",
+    "class": "Cette classe n'a pas encore d'emploi du temps publié.",
+    "noProfile": "Votre compte n'est encore lié à aucun profil d'enseignant ni à aucune classe. Contactez l'administration.",
+    "noSemester": "Aucune session n'a encore été créée."
+  },
+  "professorTitle": "Ma semaine d'enseignement",
+  "studentTitle": "Ma semaine · {cls}"
+}

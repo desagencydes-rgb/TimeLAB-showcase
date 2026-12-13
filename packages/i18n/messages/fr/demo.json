@@ -1,0 +1,17 @@
+{
+  "title": "Données de démonstration",
+  "hint": "Pour essayer TimeLAB avec les données de l'ENSIASD.",
+  "load": "Charger les données de démo",
+  "revert": "Revenir à neuf",
+  "loadTitle": "Charger les données de démonstration ?",
+  "loadText": "Cela remplace la structure et les emplois du temps actuels par ceux de l'ENSIASD 2026-2027 : 16 emplois du temps, 49 enseignants, 21 salles. Les comptes et les réglages ne changent pas. Ce ne sont pas des données réelles : la session d'automne est active, les e-mails des enseignants sont fictifs.",
+  "revertTitle": "Revenir à une installation neuve ?",
+  "revertText": "Cela supprime les filières, classes, enseignants, salles, sessions et emplois du temps, pour commencer la vraie mise en place. Les comptes et les réglages restent. Cette action est définitive.",
+  "confirm": "Confirmer",
+  "cancel": "Annuler",
+  "close": "Fermer",
+  "working": "En cours…",
+  "loaded": "Données de démonstration chargées : {classes} classes, {timetables} emplois du temps, {sessions} cours.",
+  "reverted": "Retour à une installation neuve.",
+  "failed": "L'opération a échoué. Rien n'a été modifié."
+}

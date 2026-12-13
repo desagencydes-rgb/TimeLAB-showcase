@@ -1,0 +1,31 @@
+{
+  "H1": {
+    "overLimit": "{professor} would teach {minutes} on {day} (limit {limit})"
+  },
+  "H2": {
+    "clash": "{professor} has two classes at the same time on {day}, {start}–{end}"
+  },
+  "H3": {
+    "clash": "Groups {groups} have two classes at the same time on {day}, {start}–{end}"
+  },
+  "H4": {
+    "noBudget": "{element} has no {type} hour budget",
+    "overBudget": "{element} {type} for {group}: {planned} h planned, budget {budget} h"
+  },
+  "H5": {
+    "nearCap": "{module} remote share at {percent}% (cap {cap}%)",
+    "overCap": "{module} remote share at {percent}%, above the {cap}% cap"
+  },
+  "H6": {
+    "unavailable": "{professor} is unavailable on {day}, {start}–{end}"
+  },
+  "H7": {
+    "capacity": "{room} holds {capacity}; group {group} has {size} students",
+    "notLab": "A TP needs a lab; {room} is not one",
+    "roomClash": "{room} is booked twice on {day}, {start}–{end}"
+  },
+  "H8": {
+    "notInMode": "Not on a slot of the active schedule ({day})",
+    "sunday": "No class can be scheduled on Sunday"
+  }
+}

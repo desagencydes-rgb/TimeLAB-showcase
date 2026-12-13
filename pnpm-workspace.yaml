@@ -1,0 +1,35 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Supply-chain protection (docs/security). Do not relax without the lead's review.
+# Wait 7 days before installing any newly published version (most malicious releases are caught by then).
+minimumReleaseAge: 10080
+# Refuse a package whose publishing trust (provenance) got weaker than in an earlier version.
+trustPolicy: no-downgrade
+# Reviewed exceptions only, exact versions, with the reason.
+trustPolicyExclude:
+  # Each was published by its long-time maintainer more than a year ago, without provenance,
+  # after earlier versions had it. Reviewed by M1 on 2026-12-08.
+  - undici-types@6.21.0 # matteo.collina, Nov 2024; needed by @types/node 22
+  - chokidar@4.0.3 # paulmillr, Dec 2024; needed by prisma 6
+  - eslint-import-resolver-typescript@3.10.1 # jounqin, Apr 2025; needed by eslint-config-next
+# Transitive dependencies may only come from the npm registry (no git URLs or tarballs).
+blockExoticSubdeps: true
+# Only these packages may run install scripts.
+onlyBuiltDependencies:
+  - '@prisma/client'
+  - '@prisma/engines'
+  - esbuild
+  - prisma
+# Ship prebuilt binaries; their install scripts are not needed.
+ignoredBuiltDependencies:
+  - '@parcel/watcher'
+  - '@swc/core'
+
+# Patched versions of vulnerable transitive dependencies (pnpm audit).
+overrides:
+  'postcss@<8.5.18': ^8.5.34
+  'effect@3': ^3.22.5
+  'deepmerge-ts@<8': ^8.0.2
+  'tinypool@<2.1.2': ^2.2.0

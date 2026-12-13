@@ -1,0 +1,67 @@
+{
+  "welcome": "Bienvenue, {name}",
+  "intro": "Mettons en place votre établissement. Chaque étape ouvre l'écran où la remplir ; la liste se coche d'elle-même au fur et à mesure.",
+  "introDone": "Votre établissement est en place. Voici ce qui vous attend.",
+  "title": "Mise en place de l'établissement",
+  "progress": "{done} sur {total} faites",
+  "done": "fait",
+  "todo": "à faire",
+  "open": "Ouvrir",
+  "importHint": "Vous avez déjà des tableurs ? Import CSV charge filières, classes, salles, enseignants et affectations en une fois.",
+  "counters": {
+    "accounts": "demandes de compte à examiner",
+    "requests": "modifications d'emploi du temps en attente d'approbation"
+  },
+  "steps": {
+    "semester": {
+      "title": "Créer la session en cours",
+      "hint": "Automne ou printemps, ses dates et ses semaines d'enseignement. Une seule session pour toute l'école : les semestres S1, S3 et S5 s'y déroulent ensemble. Marquez-la active.",
+      "action": "Créer"
+    },
+    "professorTypes": {
+      "title": "Vérifier les types d'enseignants",
+      "hint": "Chaque type fixe une limite quotidienne d'enseignement (4 h par défaut).",
+      "action": "Vérifier"
+    },
+    "classes": {
+      "title": "Décrire filières, années, classes et groupes",
+      "hint": "Puis découpez chaque classe en groupes de TD et de TP.",
+      "action": "Décrire"
+    },
+    "rooms": {
+      "title": "Ajouter les salles",
+      "hint": "Amphithéâtres, salles de cours et laboratoires, avec leur capacité.",
+      "action": "Ajouter"
+    },
+    "professors": {
+      "title": "Ajouter les enseignants",
+      "hint": "Avec leur matricule, pour lier leur compte à leur inscription.",
+      "action": "Ajouter"
+    },
+    "teaching": {
+      "title": "Ajouter modules, volumes horaires et affectations",
+      "hint": "Ce qui est enseigné à chaque classe, combien d'heures, par qui. Les coordinateurs peuvent le faire pour leur filière.",
+      "action": "Remplir"
+    },
+    "coordinators": {
+      "title": "Approuver les coordinateurs",
+      "hint": "Les coordinateurs s'inscrivent sur /sign-up en demandant leur filière ; la Direction les approuve dans Demandes de compte.",
+      "action": "Examiner"
+    },
+    "publish": {
+      "title": "Publier le premier emploi du temps",
+      "hint": "Un coordinateur construit la semaine et la soumet ; les administrateurs l'approuvent et elle est publiée.",
+      "action": "Ouvrir l'éditeur"
+    }
+  },
+  "pill": {
+    "title": "Mise en place",
+    "open": "Ouvrir le guide",
+    "label": "Guide de mise en place : {done} sur {total} faites. Prochaine étape : {next}. Ouvrir le guide."
+  },
+  "notes": {
+    "noneActive": "Vous avez des sessions, mais aucune n'est active. Ouvrez-en une (Modifier) et cochez « Session active ».",
+    "noneActiveShort": "Aucune session active",
+    "provided": "Fournis à l'installation (4 types). Vérifiez leur limite quotidienne si besoin."
+  }
+}

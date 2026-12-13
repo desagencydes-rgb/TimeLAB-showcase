@@ -1,0 +1,52 @@
+{
+  "common": {
+    "greeting": "Bonjour {name},",
+    "signature": "L'équipe TimeLAB, ENSIASD Taroudant",
+    "footer": "Vous recevez cet e-mail parce qu'une action a eu lieu sur votre compte TimeLAB. Si vous ne l'attendiez pas, ignorez-le ou prévenez l'administration de l'école.",
+    "linkHint": "Si le bouton ne fonctionne pas, copiez ce lien dans votre navigateur :"
+  },
+  "templates": {
+    "confirm-email": {
+      "subject": "Confirmez votre adresse e-mail",
+      "heading": "Confirmez votre adresse e-mail",
+      "body": "Confirmez que cette adresse est bien la vôtre pour poursuivre votre inscription à TimeLAB. Le lien ne fonctionne qu'une fois et expire dans 24 heures.",
+      "action": "Confirmer mon e-mail"
+    },
+    "password-reset": {
+      "subject": "Réinitialisez votre mot de passe",
+      "heading": "Réinitialisez votre mot de passe",
+      "body": "Une réinitialisation du mot de passe de votre compte TimeLAB a été demandée. Si c'est vous, choisissez un nouveau mot de passe. Le lien ne fonctionne qu'une fois et expire dans 1 heure. Toutes vos sessions ouvertes seront fermées.",
+      "action": "Choisir un nouveau mot de passe",
+      "ignore": "Si vous n'êtes pas à l'origine de cette demande, ignorez cet e-mail : votre mot de passe reste inchangé."
+    },
+    "account-approved": {
+      "subject": "Votre compte est approuvé",
+      "heading": "Votre compte est approuvé",
+      "body": "Votre demande pour le rôle {role} a été approuvée. Vous pouvez maintenant vous connecter à TimeLAB.",
+      "action": "Se connecter"
+    },
+    "account-rejected": {
+      "subject": "Votre demande de compte a été refusée",
+      "heading": "Votre demande a été refusée",
+      "body": "Votre demande pour le rôle {role} a été refusée.",
+      "note": "Motif indiqué : {note}",
+      "contact": "Si vous pensez qu'il s'agit d'une erreur, contactez l'administration de l'école."
+    },
+    "account-more-info": {
+      "subject": "Des informations complémentaires sont nécessaires",
+      "heading": "Des informations sont nécessaires",
+      "body": "Avant de statuer sur votre demande pour le rôle {role}, l'école a besoin d'informations complémentaires.",
+      "note": "Message de la personne qui examine : {note}",
+      "action": "Ouvrir TimeLAB"
+    }
+  },
+  "roles": {
+    "DIRECTION": "Direction",
+    "ADMIN_ACTING": "administrateur·rice agissant·e",
+    "ADMIN_VIEWER": "administrateur·rice en lecture seule",
+    "SCOLARITE": "Scolarité",
+    "COORDINATOR": "coordinateur·rice",
+    "PROFESSOR": "professeur·e",
+    "STUDENT": "étudiant·e"
+  }
+}

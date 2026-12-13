@@ -1,0 +1,98 @@
+{
+  "nav": {
+    "requests": "Approbations"
+  },
+  "title": "Approbations",
+  "tabs": {
+    "label": "Demandes",
+    "mine": "En attente de moi",
+    "open": "Toutes ouvertes",
+    "decided": "Décidées"
+  },
+  "empty": {
+    "mine": "Rien n'attend votre décision.",
+    "open": "Aucune demande ouverte.",
+    "decided": "Aucune demande décidée."
+  },
+  "status": {
+    "DRAFT": "Brouillon",
+    "SUBMITTED": "Soumise",
+    "PENDING": "En attente d'approbation",
+    "APPROVED": "Approuvée",
+    "APPLIED": "Publiée",
+    "REJECTED": "Refusée",
+    "CHANGES_REQUESTED": "Modifications demandées",
+    "WITHDRAWN": "Retirée",
+    "EXPIRED": "Expirée"
+  },
+  "row": {
+    "by": "par {name}",
+    "changes": "{n, plural, one {# modification} other {# modifications}}",
+    "approvals": "{a} approbation(s) sur {n}",
+    "rule": {
+      "ALL": "unanimité",
+      "MAJORITY": "majorité",
+      "N": "{n} approbations"
+    },
+    "waiting": "Votre vote est attendu"
+  },
+  "detail": {
+    "back": "Approbations",
+    "submitted": "Soumise le {date}",
+    "expires": "Expire le {date}",
+    "decided": "Décidée le {date}",
+    "published": "Publiée en version {n}",
+    "comment": "Note de l'auteur",
+    "changes": "Modifications",
+    "approvers": "Validateurs",
+    "votes": "Échanges",
+    "noVote": "pas encore voté",
+    "policy": "Règle : {rule}",
+    "noApprover": "Personne ne peut approuver cette demande : aucun administrateur agissant ne couvre cette classe.",
+    "outcome": {
+      "title": "Publication impossible",
+      "RULES": "Les règles échouent sur les emplois du temps actuels (une autre modification a été publiée entre-temps). L'auteur doit l'ajuster.",
+      "STALE": "L'emploi du temps a changé depuis cette demande ; certains cours n'existent plus."
+    },
+    "yourVote": "Votre décision",
+    "voteComment": "Commentaire (obligatoire pour refuser ou demander des modifications)",
+    "approve": "Approuver",
+    "reject": "Refuser",
+    "requestChanges": "Demander des modifications",
+    "withdraw": "Retirer",
+    "reopen": "Reprendre en brouillon",
+    "openBuilder": "Ouvrir dans l'éditeur",
+    "self": "Vous êtes le seul administrateur pouvant approuver : votre approbation est enregistrée et tracée."
+  },
+  "line": {
+    "add": "Ajoutée",
+    "remove": "Retirée",
+    "move": "Déplacée",
+    "change": "Modifiée",
+    "remote": "distanciel",
+    "noRoom": "sans salle"
+  },
+  "vote": {
+    "APPROVE": "A approuvé",
+    "REJECT": "A refusé",
+    "REQUEST_CHANGES": "A demandé des modifications"
+  },
+  "errors": {
+    "NOT_FOUND": "Demande introuvable.",
+    "FORBIDDEN": "Vous ne pouvez pas faire cela sur cette demande.",
+    "NOT_ALLOWED_NOW": "Cette demande n'est plus ouverte pour cela.",
+    "ALREADY_VOTED": "Vous avez déjà voté.",
+    "COMMENT_REQUIRED": "Expliquez pourquoi, pour que l'auteur puisse corriger.",
+    "NO_DRAFT": "Aucun brouillon.",
+    "DRAFT_EXISTS": "Vous avez déjà un brouillon pour cet emploi du temps. Soumettez-le ou videz-le d'abord.",
+    "CONFLICT": "Quelqu'un a agi sur cette demande en même temps. Rechargez la page."
+  },
+  "done": {
+    "APPROVE": "Votre approbation est enregistrée.",
+    "REJECT": "Demande refusée.",
+    "REQUEST_CHANGES": "Modifications demandées.",
+    "APPLIED": "Approuvée et publiée.",
+    "withdraw": "Demande retirée.",
+    "reopen": "La demande est de nouveau votre brouillon."
+  }
+}

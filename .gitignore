@@ -1,0 +1,40 @@
+# OS / editor
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# Local-only material (not part of the repository for now)
+*.zip
+*.HEIC
+TimeLAB-design-package/
+design-src/
+docs/RULES.md
+docs/compliance/
+docs/email-questions-supervisor.md
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Node / build (for the code that follows)
+node_modules/
+.next/
+dist/
+coverage/
+playwright-report/
+test-results/
+
+# app build and test output
+*.tsbuildinfo
+next-env.d.ts
+coverage/
+playwright-report/
+test-results/
+.prisma-dev/
+
+# Server deployment (infra/): settings, certificates, local backups
+infra/.env
+infra/certs/*.pem
+infra/backups/

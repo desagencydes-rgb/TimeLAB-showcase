@@ -1,0 +1,67 @@
+{
+  "welcome": "Welcome, {name}",
+  "intro": "Let's set up your school. Each step opens the screen where you fill it in; the list ticks itself as the data arrives.",
+  "introDone": "Your school is set up. Here is what is waiting for you.",
+  "title": "Setting up the school",
+  "progress": "{done} of {total} done",
+  "done": "done",
+  "todo": "to do",
+  "open": "Open",
+  "importHint": "Have spreadsheets already? Import CSV loads filières, classes, rooms, professors and assignments in one go.",
+  "counters": {
+    "accounts": "account requests to review",
+    "requests": "timetable changes waiting for approval"
+  },
+  "steps": {
+    "semester": {
+      "title": "Create the current session",
+      "hint": "Autumn or spring, its dates and teaching weeks. One session for the whole school: semesters S1, S3 and S5 run in it together. Mark it active.",
+      "action": "Create"
+    },
+    "professorTypes": {
+      "title": "Check the professor types",
+      "hint": "Each type sets a daily teaching limit (4 h by default).",
+      "action": "Check"
+    },
+    "classes": {
+      "title": "Describe filières, years, classes and groups",
+      "hint": "Then split each class into its TD and TP groups.",
+      "action": "Describe"
+    },
+    "rooms": {
+      "title": "Add the rooms",
+      "hint": "Amphitheatres, classrooms and labs, with their seats.",
+      "action": "Add"
+    },
+    "professors": {
+      "title": "Add the professors",
+      "hint": "With their staff number, so their account is linked when they sign up.",
+      "action": "Add"
+    },
+    "teaching": {
+      "title": "Add modules, hour budgets and assignments",
+      "hint": "What each class is taught, how many hours, by whom. Coordinators can do this for their filière.",
+      "action": "Fill in"
+    },
+    "coordinators": {
+      "title": "Approve the coordinators",
+      "hint": "Coordinators sign up at /sign-up and ask for their filière; the Direction approves them in Account requests.",
+      "action": "Review"
+    },
+    "publish": {
+      "title": "Publish the first timetable",
+      "hint": "A coordinator builds the week and submits it; the administrators approve it and it is published.",
+      "action": "Open the builder"
+    }
+  },
+  "pill": {
+    "title": "School set-up",
+    "open": "Open the guide",
+    "label": "Set-up guide: {done} of {total} done. Next step: {next}. Open the guide."
+  },
+  "notes": {
+    "noneActive": "You have sessions, but none is active. Open one (Edit) and tick “Active session”.",
+    "noneActiveShort": "No active session",
+    "provided": "Provided at installation (4 types). Check their daily limit if needed."
+  }
+}

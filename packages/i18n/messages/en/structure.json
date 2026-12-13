@@ -1,0 +1,173 @@
+{
+  "nav": {
+    "structure": "Structure"
+  },
+  "title": "School structure",
+  "subtitle": "Filières, years, classes and their TD and TP groups. Everything the timetables are built on.",
+  "readOnly": "Read only",
+  "language": {
+    "FR": "Taught in French",
+    "EN": "Taught in English"
+  },
+  "kind": {
+    "CLASS": "Whole class",
+    "TD": "TD group",
+    "TP": "TP group"
+  },
+  "students": "{count, plural, =1 {1 student} other {# students}}",
+  "new": {
+    "filiere": "New filière",
+    "year": "Add a year",
+    "class": "Add a class",
+    "group": "Add a group"
+  },
+  "edit": {
+    "filiere": "Edit filière",
+    "year": "Edit year",
+    "class": "Edit class",
+    "group": "Edit group"
+  },
+  "editNamed": "Edit {name}",
+  "deleteNamed": "Delete {name}",
+  "delete": "Delete",
+  "confirmDelete": "Delete {name}? This cannot be undone.",
+  "save": "Save",
+  "create": "Create",
+  "cancel": "Cancel",
+  "fields": {
+    "code": "Code",
+    "codeHint": "Short and unique, e.g. SDBDIA, CI1, TD1.",
+    "classCodeHint": "Unique across the school, e.g. SDBDIA-CI1. CSV files refer to it.",
+    "name": "Name",
+    "language": "Teaching language",
+    "kind": "Type",
+    "parent": "Part of",
+    "size": "Students",
+    "semesterIndex": "Module semester (1–10)",
+    "moduleCodeHint": "Unique in this class, e.g. M1.",
+    "module": "Module",
+    "element": "Element",
+    "type": "Type",
+    "hours": "Hours",
+    "group": "Group",
+    "professor": "Professor",
+    "roomKind": "Kind",
+    "capacity": "Seats",
+    "equipment": "Equipment",
+    "equipmentHint": "Separated by commas, e.g. projector, computers.",
+    "professorType": "Type",
+    "staffNumber": "Staff number",
+    "staffNumberHint": "Used to link the account at sign-up.",
+    "email": "Email",
+    "account": "Account",
+    "professorNameHint": "As shown on timetables, e.g. Pr. Benali.",
+    "dailyLimit": "Daily limit",
+    "dailyLimitMinutes": "Daily limit (minutes)",
+    "dailyLimitHint": "240 = 4 h per day.",
+    "dates": "Dates",
+    "weeks": "Weeks",
+    "weeksHint": "Teaching weeks, usually 14.",
+    "semesterCodeHint": "Short and unique, e.g. AUT-2026 or SPR-2027.",
+    "start": "Start",
+    "end": "End",
+    "activeSemester": "Active session (the current one; the previous one becomes inactive)",
+    "half": "Period",
+    "halfHint": "Autumn: semesters S1, S3, S5… · Spring: semesters S2, S4, S6…"
+  },
+  "empty": {
+    "filieres": "No filière yet",
+    "filieresHint": "Start with a filière, then add its years and classes. You can also import everything from the CSV templates.",
+    "filieresNone": "No filière is assigned to you yet. Ask the administration to check your role.",
+    "years": "No year in this filière yet. Add the first one, e.g. CI1.",
+    "classes": "No class in this year yet.",
+    "groups": "No groups yet. Start with the whole class, then split it into TD and TP groups.",
+    "noClass": "Create a class first.",
+    "modules": "No module yet.",
+    "elements": "No element yet.",
+    "elementsNeedModule": "Add a module first.",
+    "budgets": "No hour budget yet.",
+    "assignments": "No assignment yet.",
+    "assignmentsNeedProfessor": "Add professors first (Professors tab).",
+    "assignmentsNeedGroup": "Add the class's groups first (Filières & classes tab).",
+    "rooms": "No room yet.",
+    "professors": "No professor yet.",
+    "professorsNeedType": "Add a professor type first, below.",
+    "professorTypes": "No professor type yet.",
+    "semesters": "No session yet. Create the current one (autumn or spring) and mark it active."
+  },
+  "saved": "Saved",
+  "deleted": "Deleted",
+  "errors": {
+    "FORBIDDEN": "You can't change this part of the school.",
+    "VALIDATION": "Check the highlighted fields.",
+    "NOT_FOUND": "This item no longer exists. Refresh the page.",
+    "DUPLICATE": "This code is already in use.",
+    "IN_USE": "Still in use: remove what depends on it first.",
+    "INVALID_REFERENCE": "This link isn't allowed: groups must stay inside their own class, and a TD or TP group needs a parent.",
+    "UNKNOWN": "Something went wrong. Try again.",
+    "stale": "This item changed or no longer exists. Reload the page and try again."
+  },
+  "fieldErrors": {
+    "too_small": "Required.",
+    "too_big": "Too long or too large.",
+    "invalid_value": "Choose a valid value.",
+    "invalid_type": "Enter a valid value.",
+    "default": "Invalid value.",
+    "custom": "End must be after start."
+  },
+  "tabs": {
+    "label": "Structure sections",
+    "tree": "Filières & classes",
+    "teaching": "Modules & assignments",
+    "professors": "Professors",
+    "rooms": "Rooms",
+    "semesters": "Sessions"
+  },
+  "add": "Add",
+  "actions": "Actions",
+  "editShort": "Edit",
+  "sessionType": {
+    "CM": "CM · lecture",
+    "TD": "TD · tutorial",
+    "TP": "TP · lab"
+  },
+  "roomKind": {
+    "AMPHI": "Amphitheatre",
+    "CLASSROOM": "Classroom",
+    "LAB": "Lab"
+  },
+  "teaching": {
+    "intro": "What this class is taught, how many hours, and by whom. The builder only offers what is assigned here.",
+    "modules": "Modules",
+    "elements": "Elements",
+    "elementsHint": "The subjects inside a module (e.g. Analyse, Algèbre). Classes, TD and TP are placed per element.",
+    "budgets": "Hour budgets",
+    "budgetsHint": "Hours per semester for each element and type. The builder compares the planned hours with these.",
+    "assignments": "Teaching assignments",
+    "assignmentsHint": "Who teaches which element, of which type, to which group."
+  },
+  "rooms": {
+    "title": "Rooms",
+    "hint": "Shared by every filière. Rule H7 prevents two classes in one room at the same time."
+  },
+  "professors": {
+    "title": "Professors",
+    "hint": "Shared by every filière. Give the staff number so the professor's account is linked when they sign up.",
+    "linked": "Linked",
+    "notLinked": "No account yet"
+  },
+  "professorTypes": {
+    "title": "Professor types",
+    "hint": "Each type sets the daily teaching limit checked by rule H1. Only administrators change these."
+  },
+  "semesters": {
+    "title": "Sessions",
+    "hint": "A session is one half of the academic year, shared by every filière and year (preparatory cycle included): in the autumn session, semesters S1, S3, S5… run together; in the spring session, S2, S4, S6…. Only one is active at a time: the builder and the timetables open on it. Weeks multiply weekly hours for the budgets.",
+    "active": "Active",
+    "noneActive": "Sessions exist, but none is active. The builder and the timetables open on the active session: click Edit on the current one and tick “Active session”."
+  },
+  "semesterHalf": {
+    "AUTUMN": "Autumn (S1, S3, S5…)",
+    "SPRING": "Spring (S2, S4, S6…)"
+  }
+}

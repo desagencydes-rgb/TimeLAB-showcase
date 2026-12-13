@@ -1,0 +1,208 @@
+{
+  "nav": {
+    "accounts": "Demandes de compte",
+    "myAccount": "Mon compte"
+  },
+  "title": "Demandes de compte",
+  "signIn": {
+    "title": "Connexion",
+    "subtitle": "Saisissez votre adresse e-mail ENSIASD et votre mot de passe pour accéder à TimeLAB.",
+    "emailLabel": "Adresse e-mail",
+    "emailPlaceholder": "nom@ensiasd.ac.ma",
+    "passwordLabel": "Mot de passe",
+    "passwordPlaceholder": "Saisissez votre mot de passe",
+    "submit": "Se connecter",
+    "submitting": "Connexion…",
+    "noAccount": "Pas encore de compte ?",
+    "createAccount": "Créer un compte",
+    "devLogin": "Utiliser la connexion de développement →",
+    "errors": {
+      "invalidInput": "Veuillez saisir une adresse e-mail et un mot de passe valides.",
+      "invalidCredentials": "E-mail ou mot de passe incorrect. Après 5 échecs, la connexion au compte est suspendue 15 minutes.",
+      "accountDisabled": "Ce compte n'est pas autorisé à se connecter.",
+      "tooManyAttempts": "Trop de tentatives échouées depuis ce réseau. Réessayez dans 15 minutes."
+    },
+    "passwordSet": "Votre mot de passe est enregistré. Vous pouvez vous connecter.",
+    "stepExpired": "Cette étape de connexion a expiré. Saisissez de nouveau votre mot de passe.",
+    "forgotPassword": "Mot de passe oublié ?",
+    "emailConfirmed": "Votre adresse e-mail est confirmée. Connectez-vous pour choisir votre rôle."
+  },
+  "signUp": {
+    "title": "Créer un compte",
+    "subtitle": "Inscrivez-vous avec vos informations ENSIASD. Un administrateur examinera votre demande.",
+    "nameLabel": "Nom complet",
+    "namePlaceholder": "ex. Salma Benali",
+    "emailLabel": "Adresse e-mail",
+    "emailPlaceholder": "nom@ensiasd.ac.ma",
+    "passwordLabel": "Mot de passe",
+    "passwordPlaceholder": "Au moins 12 caractères",
+    "passwordHint": "12 à 128 caractères. Une courte phrase convient bien. Pas un mot de passe courant, ni votre nom ou votre e-mail.",
+    "passwordConfirmLabel": "Confirmer le mot de passe",
+    "passwordConfirmPlaceholder": "Saisissez à nouveau votre mot de passe",
+    "submit": "Créer le compte",
+    "submitting": "Création du compte…",
+    "hasAccount": "Vous avez déjà un compte ?",
+    "signInLink": "Se connecter",
+    "errors": {
+      "validation": "Veuillez vérifier les champs indiqués ci-dessous.",
+      "nameInvalid": "Veuillez saisir votre nom complet (au moins 2 caractères).",
+      "emailInvalid": "Veuillez saisir une adresse e-mail valide.",
+      "passwordInvalid": "Le mot de passe doit contenir de 12 à 128 caractères.",
+      "passwordMismatch": "Les mots de passe ne correspondent pas.",
+      "rateLimited": "Trop de tentatives d'inscription. Veuillez réessayer dans une heure.",
+      "passwordCommon": "Ce mot de passe est trop courant. Choisissez-en un autre.",
+      "passwordPersonal": "Le mot de passe ne doit contenir ni votre nom ni votre e-mail."
+    }
+  },
+  "roleRequest": {
+    "stepBadge": "Étape 2 sur 2",
+    "title": "Choisissez votre rôle et identifiant",
+    "subtitle": "Sélectionnez votre rôle à l'ENSIASD et indiquez votre CNE ou matricule pour vérification.",
+    "roleLabel": "Rôle",
+    "roles": {
+      "STUDENT": {
+        "label": "Étudiant",
+        "desc": "Consulter l'emploi du temps du groupe et les absences"
+      },
+      "PROFESSOR": {
+        "label": "Professeur",
+        "desc": "Consulter vos cours et disponibilités"
+      },
+      "COORDINATOR": {
+        "label": "Coordinateur",
+        "desc": "Gérer une filière et construire les emplois du temps"
+      },
+      "SCOLARITE": {
+        "label": "Scolarité",
+        "desc": "Registre étudiant et vérification des comptes"
+      },
+      "ADMIN_ACTING": {
+        "label": "Administration",
+        "desc": "Valider les comptes et approuver les emplois du temps"
+      },
+      "ADMIN_VIEWER": {
+        "label": "Admin (Lecture seule)",
+        "desc": "Suivi global en lecture seule"
+      }
+    },
+    "scopeHeading": "Périmètre académique",
+    "filiereLabel": "Filière",
+    "yearLabel": "Année",
+    "classLabel": "Classe",
+    "groupLabel": "Groupe",
+    "schoolScopeNotice": "Ce rôle s'applique au niveau de l'établissement (ENSIASD).",
+    "cneLabel": "Code CNE / Massar",
+    "cnePlaceholder": "ex. D135792468",
+    "cneHint": "Format : 1 lettre suivie de 9 chiffres (ex. D135792468).",
+    "staffNumberLabel": "Numéro de matricule / PPR",
+    "staffPlaceholder": "ex. PPR-1042",
+    "staffHint": "Votre identifiant personnel ENSIASD (3 à 32 caractères).",
+    "submit": "Envoyer la demande de rôle",
+    "updateSubmit": "Mettre à jour la demande",
+    "submitting": "Enregistrement…",
+    "errors": {
+      "validation": "Veuillez vérifier votre rôle et vos informations d'identification.",
+      "invalidCne": "Format CNE invalide. Attendu : 1 lettre suivie de 9 chiffres (ex. D135792468).",
+      "invalidScope": "Veuillez sélectionner un périmètre académique valide pour ce rôle.",
+      "notEditable": "Cette demande a déjà été traitée et ne peut plus être modifiée."
+    }
+  },
+  "pending": {
+    "title": "Compte en attente de validation",
+    "badgePending": "En attente",
+    "description": "Bienvenue, {name}. Votre compte attend la validation de l'administration.",
+    "requestedRole": "Rôle demandé",
+    "requestedScope": "Périmètre",
+    "requestStatus": "Statut de la demande",
+    "noRequestYet": "Vous n'avez pas encore soumis de demande de rôle.",
+    "moreInfoTitle": "Informations complémentaires demandées",
+    "editRequest": "Modifier la demande de rôle",
+    "submitRequest": "Compléter la demande de rôle",
+    "signOut": "Se déconnecter",
+    "confirmFirstTitle": "Confirmez d'abord votre adresse e-mail",
+    "confirmFirst": "Nous avons envoyé un lien à {email}. Ouvrez-le pour confirmer l'adresse ; vous pourrez ensuite demander votre rôle.",
+    "resend": {
+      "button": "Renvoyer le lien",
+      "SENT": "Un nouveau lien est en route.",
+      "RATE_LIMITED": "Trop de liens envoyés. Réessayez dans une heure.",
+      "ALREADY": "Votre adresse est déjà confirmée. Rechargez la page."
+    }
+  },
+  "account": {
+    "title": "Mon compte",
+    "nameLabel": "Nom complet",
+    "emailLabel": "Adresse e-mail",
+    "statusLabel": "Statut",
+    "rolesLabel": "Rôles attribués",
+    "noRoles": "Aucun rôle actif attribué pour le moment.",
+    "signOut": "Se déconnecter"
+  },
+  "review": {
+    "subtitle": "Examinez les demandes de compte et de rôle en attente.",
+    "pendingHeading": "Demandes en attente ({count})",
+    "emptyPending": "Aucune demande de compte en attente.",
+    "decidedHeading": "Décisions récentes",
+    "historyLabel": "Historique des notes",
+    "identityChecked": "Identité vérifiée dans le registre de scolarité / personnel",
+    "noteLabel": "Note (obligatoire pour Refuser ou Demander plus d'infos)",
+    "notePlaceholder": "Ajoutez un motif ou une question au demandeur…",
+    "approve": "Approuver",
+    "askMoreInfo": "Demander plus d'infos",
+    "reject": "Refuser",
+    "results": {
+      "OK": "Décision enregistrée.",
+      "FORBIDDEN": "Vous n'êtes pas autorisé à décider de cette demande.",
+      "NOTE_REQUIRED": "Une note d'au moins 3 caractères est requise pour refuser ou demander des informations.",
+      "IDENTITY_NOT_CHECKED": "Cochez « identité vérifiée » avant d'approuver.",
+      "ALREADY_DECIDED": "Cette demande a déjà été traitée.",
+      "NOT_FOUND": "Cette demande n'existe plus.",
+      "INVALID_SCOPE": "Le périmètre n'est pas valide pour ce rôle.",
+      "VALIDATION_ERROR": "Le formulaire n'était pas valide. Réessayez."
+    }
+  },
+  "setPassword": {
+    "title": "Choisir votre mot de passe",
+    "subtitle": "Choisissez le mot de passe de votre compte TimeLAB. Ce lien ne fonctionne qu’une fois.",
+    "passwordLabel": "Nouveau mot de passe",
+    "passwordConfirmLabel": "Confirmer le mot de passe",
+    "submit": "Enregistrer",
+    "submitting": "Enregistrement…",
+    "invalidLink": "Ce lien est invalide, déjà utilisé ou expiré. Demandez-en un nouveau.",
+    "backToSignIn": "Retour à la connexion",
+    "errors": {
+      "mismatch": "Les deux mots de passe ne correspondent pas."
+    }
+  },
+  "forbidden": {
+    "title": "Accès refusé",
+    "body": "Votre compte n'a pas les droits pour cette page ou cette action. La tentative a été enregistrée.",
+    "home": "Retour à l'accueil"
+  },
+  "forgot": {
+    "title": "Mot de passe oublié ?",
+    "subtitle": "Saisissez l'e-mail de votre compte TimeLAB. S'il en a un, nous envoyons un lien pour choisir un nouveau mot de passe.",
+    "emailLabel": "Adresse e-mail",
+    "submit": "Envoyer le lien",
+    "submitting": "Envoi…",
+    "sent": "Si cet e-mail a un compte TimeLAB, un lien est en route. Il ne fonctionne qu'une fois et expire dans 1 heure. Pensez à vérifier vos indésirables.",
+    "errors": {
+      "invalid": "Saisissez une adresse e-mail valide.",
+      "rateLimited": "Trop de demandes. Réessayez dans une heure."
+    },
+    "backToSignIn": "Retour à la connexion"
+  },
+  "checkEmail": {
+    "title": "Vérifiez vos e-mails",
+    "body": "Si cette adresse peut être utilisée, nous lui avons envoyé un lien pour la confirmer. Le lien ne fonctionne qu'une fois et expire dans 24 heures. Pensez à vérifier vos indésirables.",
+    "already": "Vous avez déjà un compte avec cette adresse ? Connectez-vous, ou réinitialisez votre mot de passe.",
+    "signIn": "Se connecter",
+    "forgot": "Mot de passe oublié ?"
+  },
+  "confirm": {
+    "title": "Confirmez votre adresse e-mail",
+    "body": "Confirmez cette adresse pour continuer. Vous vous connecterez ensuite pour choisir votre rôle.",
+    "button": "Confirmer mon e-mail",
+    "invalid": "Ce lien n'est plus valable : il a déjà servi ou il a expiré. Connectez-vous pour en recevoir un nouveau.",
+    "signIn": "Aller à la connexion"
+  }
+}

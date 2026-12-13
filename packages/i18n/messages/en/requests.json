@@ -1,0 +1,98 @@
+{
+  "nav": {
+    "requests": "Approvals"
+  },
+  "title": "Approvals",
+  "tabs": {
+    "label": "Requests",
+    "mine": "Waiting for me",
+    "open": "All open",
+    "decided": "Decided"
+  },
+  "empty": {
+    "mine": "Nothing is waiting for your decision.",
+    "open": "No open request.",
+    "decided": "No decided request yet."
+  },
+  "status": {
+    "DRAFT": "Draft",
+    "SUBMITTED": "Submitted",
+    "PENDING": "Waiting for approval",
+    "APPROVED": "Approved",
+    "APPLIED": "Published",
+    "REJECTED": "Rejected",
+    "CHANGES_REQUESTED": "Changes requested",
+    "WITHDRAWN": "Withdrawn",
+    "EXPIRED": "Expired"
+  },
+  "row": {
+    "by": "by {name}",
+    "changes": "{n, plural, one {# change} other {# changes}}",
+    "approvals": "{a} of {n} approvals",
+    "rule": {
+      "ALL": "all must approve",
+      "MAJORITY": "majority",
+      "N": "{n} approvals"
+    },
+    "waiting": "Your vote is needed"
+  },
+  "detail": {
+    "back": "Approvals",
+    "submitted": "Submitted {date}",
+    "expires": "Expires {date}",
+    "decided": "Decided {date}",
+    "published": "Published as version {n}",
+    "comment": "Author's note",
+    "changes": "Changes",
+    "approvers": "Approvers",
+    "votes": "Discussion",
+    "noVote": "not voted yet",
+    "policy": "Rule: {rule}",
+    "noApprover": "Nobody can approve this request: no acting administrator covers this class.",
+    "outcome": {
+      "title": "Could not be published",
+      "RULES": "The rules fail on the current timetables (another change was published since). The author must adjust it.",
+      "STALE": "The timetable changed since this request was written; some classes no longer exist."
+    },
+    "yourVote": "Your decision",
+    "voteComment": "Comment (required to reject or request changes)",
+    "approve": "Approve",
+    "reject": "Reject",
+    "requestChanges": "Request changes",
+    "withdraw": "Withdraw",
+    "reopen": "Take back as draft",
+    "openBuilder": "Open in the builder",
+    "self": "You are the only administrator who can approve: your approval is recorded and audited."
+  },
+  "line": {
+    "add": "Added",
+    "remove": "Removed",
+    "move": "Moved",
+    "change": "Changed",
+    "remote": "remote",
+    "noRoom": "no room"
+  },
+  "vote": {
+    "APPROVE": "Approved",
+    "REJECT": "Rejected",
+    "REQUEST_CHANGES": "Requested changes"
+  },
+  "errors": {
+    "NOT_FOUND": "Request not found.",
+    "FORBIDDEN": "You can't do that on this request.",
+    "NOT_ALLOWED_NOW": "This request is no longer open for that.",
+    "ALREADY_VOTED": "You already voted.",
+    "COMMENT_REQUIRED": "Say why, so the author can fix it.",
+    "NO_DRAFT": "No draft.",
+    "DRAFT_EXISTS": "You already have a draft for this timetable. Submit or clear it first.",
+    "CONFLICT": "Someone acted on this request at the same time. Reload the page."
+  },
+  "done": {
+    "APPROVE": "Your approval is recorded.",
+    "REJECT": "Request rejected.",
+    "REQUEST_CHANGES": "Changes requested.",
+    "APPLIED": "Approved and published.",
+    "withdraw": "Request withdrawn.",
+    "reopen": "The request is your draft again."
+  }
+}

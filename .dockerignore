@@ -1,0 +1,23 @@
+# Never in an image: secrets and local-only material.
+.env
+.env.*
+!.env.example
+.git
+.github
+.claude
+**/node_modules
+**/.next
+**/*.tsbuildinfo
+coverage
+playwright-report
+test-results
+e2e
+design-src
+docs
+TimeLAB-design-package
+*.zip
+*.HEIC
+.DS_Store
+.prisma-dev
+infra/.env
+infra/backups

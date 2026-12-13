@@ -1,0 +1,78 @@
+{
+  "nav": {
+    "import": "CSV import"
+  },
+  "title": "CSV import",
+  "intro": "Add or update structure in bulk from the 7 CSV templates. Each file is checked first; nothing changes until you confirm, and then the whole file goes in or nothing does.",
+  "step1": "1. Choose a template",
+  "orderHint": "Import in this order: each file refers to records from the files before it (classes before groups, groups before teaching assignments). Records are matched by their codes, so importing a file again only applies what changed. Nothing is deleted.",
+  "step2": "2. Upload your {template} file",
+  "fileLabel": "CSV file (French or English headers)",
+  "limits": "Up to 2 MB and 5,000 rows. Cells starting with =, +, - or @ are refused.",
+  "check": "Check the file",
+  "checking": "Checking…",
+  "confirm": "Import",
+  "importing": "Importing…",
+  "refused": "{count, plural, one {# problem: nothing was imported} other {# problems: nothing was imported}}",
+  "refusedHint": "Fix these rows in your file, then check it again.",
+  "row": "Row",
+  "column": "Column",
+  "problem": "Problem",
+  "ready": "{rows, plural, one {# row is ready to import} other {# rows are ready to import}}",
+  "nothing": "Everything in this file is already in TimeLAB. Nothing to change.",
+  "done": "{rows, plural, one {Imported: # row} other {Imported: # rows}}",
+  "counts": "{created} new, {updated} updated",
+  "errors": {
+    "MISSING_COLUMN": "The columns do not match this template. Use the downloaded file's header row.",
+    "BAD_FORMAT": "Missing or invalid value.",
+    "UNKNOWN_REFERENCE": "Not found in TimeLAB or earlier in the file. Import the file it comes from first.",
+    "DUPLICATE": "This record appears twice, or its code is already used elsewhere.",
+    "OUT_OF_SCOPE": "Outside what your account may change.",
+    "TOO_LONG": "The file is over 2 MB or 5,000 rows. Split it.",
+    "EMPTY": "The file has no data rows.",
+    "FORMULA": "A cell starts with =, +, - or @ (a spreadsheet formula). Remove that character."
+  },
+  "models": {
+    "filiere": "Filières",
+    "year": "Years",
+    "class": "Classes",
+    "group": "Groups",
+    "module": "Modules",
+    "element": "Elements",
+    "elementBudget": "Hour budgets",
+    "room": "Rooms",
+    "professor": "Professors",
+    "teachingAssignment": "Teaching assignments"
+  },
+  "templates": {
+    "classes": {
+      "title": "Classes",
+      "hint": "Filière, year and class, one class per row."
+    },
+    "groups": {
+      "title": "Groups",
+      "hint": "The whole class, then its TD and TP groups."
+    },
+    "modules": {
+      "title": "Modules",
+      "hint": "One row per element of each module."
+    },
+    "element_budgets": {
+      "title": "Hour budgets",
+      "hint": "CM, TD and TP hours of each element."
+    },
+    "rooms": {
+      "title": "Rooms",
+      "hint": "Amphitheatres, classrooms and labs."
+    },
+    "professors": {
+      "title": "Professors",
+      "hint": "Name, email, staff number and type."
+    },
+    "teaching_assignments": {
+      "title": "Teaching assignments",
+      "hint": "Who teaches which element to which group."
+    }
+  },
+  "downloadLabel": "Download the template with {lang} headers"
+}

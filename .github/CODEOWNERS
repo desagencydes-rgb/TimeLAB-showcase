@@ -1,0 +1,27 @@
+# Who reviews what: each folder's owner (README, Team table). The lead reviews everything else.
+*                                   @desagencydes-rgb
+
+# M1 · Project lead · tech lead
+/infra/                             @desagencydes-rgb
+/.github/                           @desagencydes-rgb
+/packages/db/                       @desagencydes-rgb
+/packages/contracts/                @desagencydes-rgb
+
+# M2 · Accounts, access & communication
+/apps/web/src/modules/accounts/     @AHMED-itsme
+/apps/web/src/modules/import/       @AHMED-itsme
+/apps/web/src/modules/notify/       @AHMED-itsme
+/apps/web/src/modules/audit/        @AHMED-itsme
+/apps/web/src/modules/attendance/   @AHMED-itsme
+
+# M3 · Structure, builder & UI
+/packages/ui/                       @FOUAD-0-2
+/apps/web/src/modules/structure/    @FOUAD-0-2
+/apps/web/src/modules/builder/      @FOUAD-0-2
+/apps/web/src/modules/views/        @FOUAD-0-2
+
+# M4 · Rules, approvals & QA
+/packages/rules/                    @ChadiBlal
+/apps/web/src/modules/requests/     @ChadiBlal
+/apps/web/src/modules/settings/     @ChadiBlal
+/e2e/                               @ChadiBlal

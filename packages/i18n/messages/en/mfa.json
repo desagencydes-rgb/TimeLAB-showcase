@@ -1,0 +1,44 @@
+{
+  "verify": {
+    "title": "Enter your code",
+    "subtitle": "Open your authenticator app and enter the 6-digit code shown for TimeLAB.",
+    "recoveryHint": "Lost your phone? Enter one of your recovery codes instead."
+  },
+  "enrol": {
+    "title": "Set up two-factor sign-in",
+    "subtitle": "Your role needs a second step at sign-in. Setting it up takes two minutes.",
+    "step1": "Install an authenticator app on your phone: Google Authenticator, Microsoft Authenticator, Aegis or any TOTP app.",
+    "step2": "In the app, add an account and scan this QR code.",
+    "manual": "Can't scan? Enter this key by hand:",
+    "step3": "Enter the 6-digit code the app now shows."
+  },
+  "codeLabel": "Code",
+  "submit": "Continue",
+  "submitting": "Checking…",
+  "recovery": {
+    "title": "Save your recovery codes",
+    "body": "If you lose your phone, each of these codes lets you sign in once. Keep them somewhere safe, away from your phone. They are shown only now.",
+    "continue": "I saved them, continue"
+  },
+  "errors": {
+    "INVALID_CODE": "That code is wrong or was already used. Wait for the next code and try again.",
+    "LOCKED": "Too many wrong codes. Two-factor sign-in for this account is paused for 15 minutes.",
+    "TOO_MANY_ATTEMPTS": "Too many wrong codes from this network. Please try again in 15 minutes.",
+    "NOT_ENROLLED": "Two-factor sign-in is not ready for this account. Please sign in again.",
+    "EXPIRED": "This sign-in step has expired. Please enter your password again."
+  },
+  "backToSignIn": "Back to sign-in",
+  "account": {
+    "title": "Two-factor sign-in",
+    "link": "Two-factor sign-in",
+    "on": "On since {date}",
+    "off": "Off",
+    "required": "Required for your role.",
+    "optional": "Optional for your role. It protects your account if your password leaks.",
+    "recoveryLeft": "{count, plural, one {# recovery code left} other {# recovery codes left}}",
+    "renewTitle": "New recovery codes",
+    "renewBody": "Enter a current code from your app. Your old recovery codes will stop working.",
+    "renew": "Make new codes",
+    "lost": "Lost your phone and your recovery codes? Ask the TimeLAB administrator to reset your second factor."
+  }
+}

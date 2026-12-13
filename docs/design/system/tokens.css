@@ -1,0 +1,31 @@
+/* TimeLAB design tokens · "Calm" · light default + dark mode. Paste into app/globals.css. */
+:root {
+  /* type: production = Inter + IBM Plex Sans Arabic (self-hosted); mockups fall back to the OS UI font */
+  --font: "Inter", -apple-system, "SF Pro Text", system-ui, "Segoe UI", "IBM Plex Sans Arabic", "Geeza Pro", sans-serif;
+  --font-head: "Inter Display", "Inter", -apple-system, "SF Pro Display", system-ui, "IBM Plex Sans Arabic", "Geeza Pro", sans-serif;
+  /* neutrals */
+  --bg: #f3f4f8; --panel: #ffffff; --panel2: #f7f8fb; --ink: #161a26; --sub: #5f6678; --mute: #959caf; --line: #e6e8ef; --line2: #f0f1f5;
+  /* brand + status */
+  --pri: #5b55e8; --pri-600: #4a43d6; --pri-50: #eeedfd; --pri-100: #dedcfb; --pri-ink: #ffffff;
+  --ok: #1f9d63; --ok-50: #e5f6ee; --warn: #c27a0e; --warn-50: #fdf3e1; --bad: #e0445c; --bad-50: #fdecef;
+  /* session types */
+  --cm: #4a6cf0; --cm-50: #eef2fe; --td: #129c8a; --td-50: #e6f6f3; --tp: #9a55e0; --tp-50: #f4ecfd; --rat: #e5791f; --rat-50: #fdf0e4;
+  /* assistant: flat, same violet family, marked by the ✦ glyph */
+  --ai: #5b55e8; --ai-solid: #5b55e8; --ai-50: #f1f0fe; --ai-line: #c9c6f8;
+  /* shape + depth */
+  --r: 16px; --r-sm: 10px; --r-tile: 10px;
+  --shadow: 0 1px 2px rgba(22,26,38,.04), 0 6px 20px -8px rgba(22,26,38,.10);
+  --hatch: rgba(120,130,160,.10);
+  /* navigation */
+  --side-bg: #ffffff; --side-ink: #2a2f3d; --side-mute: #9aa1b2; --side-on-bg: #f0effd; --side-on-ink: #4a43d6; --side-line: #eceef4;
+}
+[data-theme="dark"] {
+  --bg: #0f1117; --panel: #171a22; --panel2: #1d212b; --ink: #eceef4; --sub: #a3a9b8; --mute: #6e7587; --line: #272b36; --line2: #20242d;
+  --pri: #7a75ff; --pri-600: #8f8bff; --pri-50: rgba(122,117,255,.14); --pri-100: rgba(122,117,255,.24); --pri-ink: #ffffff;
+  --ok: #34c483; --ok-50: rgba(52,196,131,.13); --warn: #e8a63a; --warn-50: rgba(232,166,58,.13); --bad: #ff6378; --bad-50: rgba(255,99,120,.13);
+  --cm: #7d97ff; --cm-50: rgba(125,151,255,.13); --td: #35c6b2; --td-50: rgba(53,198,178,.12); --tp: #b98aff; --tp-50: rgba(185,138,255,.13); --rat: #ff9f4a; --rat-50: rgba(255,159,74,.13);
+  --ai: #8f8bff; --ai-solid: #8f8bff; --ai-50: rgba(143,139,255,.12); --ai-line: rgba(143,139,255,.45);
+  --shadow: 0 1px 0 rgba(255,255,255,.03), 0 8px 24px -10px rgba(0,0,0,.6);
+  --hatch: rgba(255,255,255,.05);
+  --side-bg: #171a22; --side-ink: #d3d7e2; --side-mute: #6e7587; --side-on-bg: rgba(122,117,255,.16); --side-on-ink: #d6d4ff; --side-line: #262a35;
+}

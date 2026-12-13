@@ -1,0 +1,52 @@
+{
+  "common": {
+    "greeting": "Hello {name},",
+    "signature": "The TimeLAB team, ENSIASD Taroudant",
+    "footer": "You received this email because an action was taken on your TimeLAB account. If you did not expect it, you can ignore it or tell the school administration.",
+    "linkHint": "If the button does not work, copy this link into your browser:"
+  },
+  "templates": {
+    "confirm-email": {
+      "subject": "Confirm your email address",
+      "heading": "Confirm your email address",
+      "body": "Confirm that this address is yours to continue your TimeLAB sign-up. The link works once and expires in 24 hours.",
+      "action": "Confirm my email"
+    },
+    "password-reset": {
+      "subject": "Reset your password",
+      "heading": "Reset your password",
+      "body": "Someone asked to reset the password of your TimeLAB account. If it was you, choose a new password. The link works once and expires in 1 hour. All your open sessions will be signed out.",
+      "action": "Choose a new password",
+      "ignore": "If you did not ask for this, ignore this email: your password stays as it is."
+    },
+    "account-approved": {
+      "subject": "Your account is approved",
+      "heading": "Your account is approved",
+      "body": "Your request for the role {role} was approved. You can now sign in to TimeLAB.",
+      "action": "Sign in"
+    },
+    "account-rejected": {
+      "subject": "Your account request was declined",
+      "heading": "Your request was declined",
+      "body": "Your request for the role {role} was declined.",
+      "note": "Reason given: {note}",
+      "contact": "If you think this is a mistake, contact the school administration."
+    },
+    "account-more-info": {
+      "subject": "More information is needed for your account",
+      "heading": "More information is needed",
+      "body": "Before deciding on your request for the role {role}, the school needs more information.",
+      "note": "Message from the reviewer: {note}",
+      "action": "Open TimeLAB"
+    }
+  },
+  "roles": {
+    "DIRECTION": "Direction",
+    "ADMIN_ACTING": "acting administrator",
+    "ADMIN_VIEWER": "read-only administrator",
+    "SCOLARITE": "Scolarité",
+    "COORDINATOR": "coordinator",
+    "PROFESSOR": "professor",
+    "STUDENT": "student"
+  }
+}

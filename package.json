@@ -1,0 +1,35 @@
+{
+  "name": "timelab",
+  "private": true,
+  "packageManager": "pnpm@10.34.9",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @timelab/web dev",
+    "build": "pnpm --filter @timelab/web build",
+    "start": "pnpm --filter @timelab/web start",
+    "lint": "pnpm -r --if-present lint",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "e2e": "playwright test",
+    "format": "prettier --write .",
+    "db:generate": "pnpm --filter @timelab/db generate",
+    "db:migrate": "pnpm --filter @timelab/db migrate",
+    "db:deploy": "pnpm --filter @timelab/db run migrate:deploy",
+    "db:seed": "pnpm --filter @timelab/db seed",
+    "db:studio": "pnpm --filter @timelab/db studio",
+    "services:up": "docker compose -f infra/docker-compose.dev.yml up -d",
+    "services:down": "docker compose -f infra/docker-compose.dev.yml down",
+    "direction": "pnpm --filter @timelab/db run direction",
+    "mail:test": "pnpm --filter @timelab/db exec tsx scripts/mail-test.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0",
+    "@vitest/coverage-v8": "3.2.7",
+    "prettier": "^3.6.0",
+    "typescript": "~5.9.2",
+    "vitest": "^3.2.4"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "verify": {
+    "title": "Saisissez votre code",
+    "subtitle": "Ouvrez votre application d'authentification et saisissez le code à 6 chiffres affiché pour TimeLAB.",
+    "recoveryHint": "Téléphone perdu ? Saisissez plutôt l'un de vos codes de secours."
+  },
+  "enrol": {
+    "title": "Activer la double authentification",
+    "subtitle": "Votre rôle demande une seconde étape à la connexion. La mise en place prend deux minutes.",
+    "step1": "Installez une application d'authentification sur votre téléphone : Google Authenticator, Microsoft Authenticator, Aegis ou toute application TOTP.",
+    "step2": "Dans l'application, ajoutez un compte et scannez ce QR code.",
+    "manual": "Impossible de scanner ? Saisissez cette clé à la main :",
+    "step3": "Saisissez le code à 6 chiffres que l'application affiche maintenant."
+  },
+  "codeLabel": "Code",
+  "submit": "Continuer",
+  "submitting": "Vérification…",
+  "recovery": {
+    "title": "Conservez vos codes de secours",
+    "body": "Si vous perdez votre téléphone, chacun de ces codes permet une connexion. Gardez-les en lieu sûr, loin de votre téléphone. Ils ne sont affichés qu'une fois.",
+    "continue": "Je les ai conservés, continuer"
+  },
+  "errors": {
+    "INVALID_CODE": "Ce code est faux ou a déjà servi. Attendez le code suivant et réessayez.",
+    "LOCKED": "Trop de codes faux. La double authentification de ce compte est suspendue pendant 15 minutes.",
+    "TOO_MANY_ATTEMPTS": "Trop de codes faux depuis ce réseau. Réessayez dans 15 minutes.",
+    "NOT_ENROLLED": "La double authentification n'est pas prête pour ce compte. Reconnectez-vous.",
+    "EXPIRED": "Cette étape de connexion a expiré. Saisissez de nouveau votre mot de passe."
+  },
+  "backToSignIn": "Retour à la connexion",
+  "account": {
+    "title": "Double authentification",
+    "link": "Double authentification",
+    "on": "Activée depuis le {date}",
+    "off": "Désactivée",
+    "required": "Obligatoire pour votre rôle.",
+    "optional": "Facultative pour votre rôle. Elle protège votre compte si votre mot de passe fuite.",
+    "recoveryLeft": "{count, plural, one {# code de secours restant} other {# codes de secours restants}}",
+    "renewTitle": "Nouveaux codes de secours",
+    "renewBody": "Saisissez un code actuel de votre application. Vos anciens codes de secours ne fonctionneront plus.",
+    "renew": "Générer de nouveaux codes",
+    "lost": "Téléphone et codes de secours perdus ? Demandez à l'administrateur TimeLAB de réinitialiser votre double authentification."
+  }
+}

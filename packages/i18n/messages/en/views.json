@@ -1,0 +1,32 @@
+{
+  "nav": {
+    "timetable": "My timetable"
+  },
+  "title": "Timetable",
+  "days": {
+    "MON": "Mon",
+    "TUE": "Tue",
+    "WED": "Wed",
+    "THU": "Thu",
+    "FRI": "Fri",
+    "SAT": "Sat",
+    "SUN": "Sun"
+  },
+  "mine": "My week",
+  "remote": "Remote",
+  "noRoom": "No room",
+  "free": "No class",
+  "class": "Class",
+  "version": "Version",
+  "versionOf": "v{n} · {date} · {name}",
+  "current": "current",
+  "empty": {
+    "professor": "No published class for you this session yet.",
+    "student": "Your class has no published timetable yet.",
+    "class": "This class has no published timetable yet.",
+    "noProfile": "Your account is not linked to a professor profile or a class yet. Ask the administration.",
+    "noSemester": "No session has been set up yet."
+  },
+  "professorTitle": "My teaching week",
+  "studentTitle": "My week · {cls}"
+}

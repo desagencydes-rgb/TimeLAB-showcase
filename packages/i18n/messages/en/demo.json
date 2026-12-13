@@ -1,0 +1,17 @@
+{
+  "title": "Demo data",
+  "hint": "To try TimeLAB with ENSIASD's data.",
+  "load": "Load demo data",
+  "revert": "Revert to new",
+  "loadTitle": "Load the demo data?",
+  "loadText": "This replaces the current structure and timetables with ENSIASD's 2026-2027 ones: 16 timetables, 49 professors, 21 rooms. Accounts and settings do not change. It is not real data: the autumn session is active and the professors' emails are made up.",
+  "revertTitle": "Revert to a new install?",
+  "revertText": "This deletes the filières, classes, professors, rooms, sessions and timetables, so you can start the real setup. Accounts and settings stay. This cannot be undone.",
+  "confirm": "Confirm",
+  "cancel": "Cancel",
+  "close": "Close",
+  "working": "Working…",
+  "loaded": "Demo data loaded: {classes} classes, {timetables} timetables, {sessions} class meetings.",
+  "reverted": "Back to a new install.",
+  "failed": "The operation failed. Nothing was changed."
+}

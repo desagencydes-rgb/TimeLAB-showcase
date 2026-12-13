@@ -1,0 +1,17 @@
+﻿code_classe,code_module,code_element,type,code_groupe,email_professeur
+SDBDIA-CI1,M11,M11,CM,CI1,professor@demo.test
+SDBDIA-CI1,M11,M11,TD,TD1,professor@demo.test
+SDBDIA-CI1,M11,M11,TD,TD2,chraibi@demo.test
+SDBDIA-CI1,M12,M12,CM,CI1,benali@demo.test
+SDBDIA-CI1,M12,M12,TD,TD1,benali@demo.test
+SDBDIA-CI1,M12,M12,TD,TD2,benali@demo.test
+SDBDIA-CI1,M13,M13,CM,CI1,chraibi@demo.test
+SDBDIA-CI1,M13,M13,TD,TD1,chraibi@demo.test
+SDBDIA-CI1,M13,M13,TD,TD2,chraibi@demo.test
+SDBDIA-CI1,M14,M14,CM,CI1,doukkali@demo.test
+SDBDIA-CI1,M14,M14,TP,TP1,doukkali@demo.test
+SDBDIA-CI1,M14,M14,TP,TP2,elfassi@demo.test
+SDBDIA-CI1,M15,M15,CM,CI1,elfassi@demo.test
+SDBDIA-CI1,M16,M16,TD,TD1,benali@demo.test
+SDBDIA-CI1,M16,M16,TD,TD2,elfassi@demo.test
+DEIS-CI1,M11,M11,CM,CI1,professor@demo.test

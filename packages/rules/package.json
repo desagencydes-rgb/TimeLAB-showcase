@@ -1,0 +1,14 @@
+{
+  "name": "@timelab/rules",
+  "version": "1.0.2",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@timelab/contracts": "workspace:*"
+  }
+}
