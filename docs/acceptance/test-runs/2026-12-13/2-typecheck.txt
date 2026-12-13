@@ -1,0 +1,22 @@
+$ pnpm typecheck
+# 2026-12-13T17:19:05.177Z
+
+
+> timelab@ typecheck <project>
+> pnpm -r --if-present typecheck
+
+Scope: 7 of 8 workspace projects
+packages/i18n typecheck$ tsc -p tsconfig.json
+packages/contracts typecheck$ tsc -p tsconfig.json
+packages/security typecheck$ tsc -p tsconfig.json
+packages/ui typecheck$ tsc -p tsconfig.json
+packages/i18n typecheck: Done
+packages/ui typecheck: Done
+packages/security typecheck: Done
+packages/contracts typecheck: Done
+packages/db typecheck$ tsc -p tsconfig.json
+packages/rules typecheck$ tsc -p tsconfig.json
+packages/rules typecheck: Done
+packages/db typecheck: Done
+apps/web typecheck$ tsc --noEmit
+apps/web typecheck: Done

@@ -1,0 +1,10 @@
+$ pnpm lint
+# 2026-12-13T17:18:51.516Z
+
+
+> timelab@ lint <project>
+> pnpm -r --if-present lint
+
+Scope: 7 of 8 workspace projects
+apps/web lint$ eslint .
+apps/web lint: Done
