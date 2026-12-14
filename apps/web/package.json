@@ -18,7 +18,7 @@
     "@timelab/security": "workspace:*",
     "@timelab/ui": "workspace:*",
     "dotenv": "^17.2.0",
-    "next": "~15.5.0",
+    "next": "~16.5.1",
     "next-intl": "^4.3.0",
     "nodemailer": "^10.6.1",
     "react": "^19.1.0",
